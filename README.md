@@ -80,7 +80,7 @@ RiRA tells you it's not your fault, files a bug report with the exact steps, the
 | 💻 **Your own Mac, when you ask** | *"Open Notes and write a shopping list"* runs on **H's desktop agent** (a custom `rira-mac` agent on top of `h/holo-desktop`) through the SDK's local bridge. A violet glow marks the screen, the active app and the pointer while RiRA drives. |
 | 🧠 **Understands any phrasing** | A fast LLM router (~1 s) sends each request to the right place: a website, your Mac, a question about your screen, or the demo flows. It falls back to keywords when offline. |
 | 🕸 **Memory that connects the dots** | **Cognee Cloud** holds customer profiles, past tickets and the git history, so it can link three support tickets to one line of code. |
-| 🚨 **Incidents, for real** | Three matching reports in 30 minutes declare a SEV-2 through **incident.io** (straight into **Slack**). It resolves automatically after a verified fix. |
+| 🚨 **Incidents, for real** | Three matching reports in 30 minutes declare a SEV-2 through **incident.io** (straight into **Slack**). Its alert resolves automatically after a verified fix. |
 | 🧩 **Legacy portals → MCP tools** | RiRA learns a no-API admin panel once and exposes it as an **MCP tool**. The tool is callable from RiRA, from any MCP client (stdio server), or by voice. |
 | ✅ **Trust, but verify** | The agent that writes never gets to say it worked. A separate read-only session checks the result before anything is closed. |
 | 🪟 **A real Mac app** | Right-click the capsule for **Activity**: every request with its route, status, timing, summary and H session link, live. **Settings** covers voice, Mac control, glow, runner mode, incidents and live-view size, all applied instantly. |
@@ -95,7 +95,7 @@ RiRA tells you it's not your fault, files a bug report with the exact steps, the
 
 ### 🚨 Real incidents: incident.io → Slack
 
-RiRA doesn't just log bugs. When the **third** customer hits the same wall within 30 minutes, it declares a real **SEV-2** in **incident.io**, which announces it in **Slack** with everything an engineer needs. When the fix is verified, RiRA resolves it again, with no human paperwork.
+RiRA doesn't just log bugs. When the **third** customer hits the same wall within 30 minutes, it declares a real **SEV-2** in **incident.io**, which announces it in **Slack** with everything an engineer needs. When the fix is verified, RiRA resolves the alert itself. Slack shows ✅ *"The attached alert was resolved"*, and the incident stays open for the team's review and post-mortem.
 
 ```mermaid
 sequenceDiagram
@@ -115,8 +115,16 @@ sequenceDiagram
     D->>R: "Where are we?" … "Yes"
     R->>H: MCP fix on /admin2009 + independent read-only verify
     R->>I: same deduplication_key · status=resolved
-    I->>S: ✅ resolved
+    I->>S: ✅ "The attached alert was resolved"
 ```
+
+**From the live run** (straight from Slack and incident.io):
+
+<img src="docs/images/slack-incident.png" alt="Slack: the incident bot posts RiRA's SEV-2 with the suspect commit and the H session replay, then the alert is resolved" />
+
+| The alert RiRA sent | Received → incident → resolved |
+| :---: | :---: |
+| <img src="docs/images/incidentio-alert.png" alt="incident.io alert with suspect commit and H session replay" /> | <img src="docs/images/incidentio-timeline.png" alt="incident.io timeline: alert received, incident created, alert resolved" /> |
 
 **What RiRA sends** (HTTP alert event, real shape):
 
@@ -136,7 +144,7 @@ sequenceDiagram
 }
 ```
 
-After the independent check confirms the fix, RiRA sends the same `deduplication_key` with `"status": "resolved"`. In the live end-to-end run, the incident was declared about **80 s** after the customer spoke and was resolved right after the verified fix. incident.io answered `202 Accepted` both times.
+After the independent check confirms the fix, RiRA sends the same `deduplication_key` with `"status": "resolved"`. In the live end-to-end run, the incident was declared about **80 s** after the customer spoke, and the alert was resolved right after the verified fix. incident.io answered `202 Accepted` both times.
 
 <details>
 <summary><b>Set it up in 3 minutes (works on incident.io's free plan)</b></summary>
