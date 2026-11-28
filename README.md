@@ -97,6 +97,40 @@ RiRA tells you it's not your fault, files a bug report with the exact steps, the
 
 </div>
 
+### 💻 Drives your own Mac, with H's desktop agent
+
+> 🎙 *"On my Mac, open Calculator and compute 25 plus 17."*
+
+RiRA hands Mac tasks to **`rira-mac`**, its own custom agent registered on the H platform. It is built on `h/holo-desktop`, runs the `holo4-27b` model, and its environment is `host: user_device`.
+
+- **How it runs:** the H SDK starts a **local bridge** inside RiRA that takes screenshots and moves the real mouse and keyboard, while Holo decides what to do next. It is a normal H session, with live status and a replay link.
+- **Real run:** Spotlight → Calculator → `25+17` → **42**, in **43 s**.
+
+<img src="docs/images/mac-glow-driving.jpg" alt="RiRA driving the Mac: violet glow around the screen, a frame around Calculator labelled 'RiRA is using Calculator', and a ring around the pointer" />
+
+| Waiting for your OK | Done |
+| :---: | :---: |
+| <img src="docs/images/mac-glow-waiting.jpg" alt="Amber glow while RiRA waits for confirmation" /> | <img src="docs/images/mac-glow-done.jpg" alt="Green glow when the task is done" /> |
+
+<sub>RiRA's own glow overlay and capsule over a real Calculator window, shown on a clean background.</sub>
+
+- **Always know who's in control.**
+  - **Violet:** RiRA is driving. You see a flowing border on the screen edge, a frame around the app it's using (*"RiRA is using Calculator"*), and a ring around the pointer.
+  - **Amber:** RiRA is waiting for your OK.
+  - **Green:** done.
+
+  The glow is click-through, follows the pointer across displays, and the agent is told to ignore it.
+- **Safe by default:**
+  - Sending, deleting, buying or changing settings goes through RiRA's confirm card first.
+  - RiRA never types passwords or one-time codes.
+  - **`⌘⇧.`** cancels the H session and trips H's local kill switch immediately.
+- **Works on anything on your Mac:** *"Open Notes and write a shopping list"*, *"Turn on dark mode"*, *"Play some jazz on Spotify"*, «یه یادداشت تو Notes بساز». An LLM router decides in about a second whether a request belongs on your Mac or in a cloud browser.
+- **Setup:**
+  - Install with `uv pip install "hai-agents[desktop]"`.
+  - Grant **Accessibility** and **Screen Recording** to the app that runs RiRA.
+  - Choose the agent with `H_AGENT_DESKTOP` (`rira-mac` or `h/holo-desktop`).
+  - Switch the whole feature off with `MAC_CONTROL=off`, or from Settings.
+
 ### 🚨 Real incidents: incident.io → Slack
 
 RiRA doesn't just log bugs. When the **third** customer hits the same wall within 30 minutes, it declares a real **SEV-2** in **incident.io**, which announces it in **Slack** with everything an engineer needs. When the fix is verified, RiRA resolves the alert itself. Slack shows ✅ *"The attached alert was resolved"*, and the incident stays open for the team's review and post-mortem.
