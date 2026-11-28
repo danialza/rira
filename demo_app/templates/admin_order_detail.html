@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>NorthStar Backoffice (2009) — Order #{{ order.order_id }}</title>
+  <style>
+    body {
+      background-color: #d4d0c8;
+      font-family: "Times New Roman", Times, serif;
+      color: #000000;
+      margin: 24px;
+    }
+    .banner {
+      background: #0a246a;
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .panel {
+      background: #ece9d8;
+      border: 2px outset #ffffff;
+      padding: 20px;
+      margin-top: 16px;
+      max-width: 720px;
+    }
+    .saved-msg {
+      background: #ccffcc;
+      border: 2px solid #006600;
+      color: #004400;
+      font-weight: bold;
+      padding: 10px;
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin-bottom: 18px;
+    }
+    th, td {
+      border: 1px solid #808080;
+      padding: 10px;
+      text-align: left;
+      font-size: 17px;
+    }
+    th { width: 210px; background: #e4e0d0; }
+    input[type="text"] {
+      width: 98%;
+      padding: 8px;
+      font-size: 16px;
+      font-family: "Courier New", monospace;
+      border: 2px inset #ffffff;
+    }
+    .btn-2009 {
+      display: inline-block;
+      padding: 9px 22px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 17px;
+      font-weight: bold;
+      background: #d4d0c8;
+      border: 2px outset #ffffff;
+      color: #000000;
+      text-decoration: none;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    NorthStar Backoffice v2.4 — Order Record #{{ order.order_id }}
+  </div>
+
+  <div class="panel">
+    {% if saved %}
+    <div class="saved-msg" id="save-confirmation">
+      RECORD SAVED — Delivery Address for Order #{{ order.order_id }} has been updated in master SQL database.
+    </div>
+    {% endif %}
+
+    {% if edit_mode %}
+    <h2 style="margin-top:0;">Edit Order #{{ order.order_id }}</h2>
+    <form method="post" action="/admin2009/orders/{{ order.order_id }}/edit">
+      <table>
+        <tr>
+          <th>Order ID</th>
+          <td>#{{ order.order_id }}</td>
+        </tr>
+        <tr>
+          <th>Customer Name</th>
+          <td>{{ order.customer_name }}</td>
+        </tr>
+        <tr>
+          <th><label for="delivery_address">Delivery Address</label></th>
+          <td>
+            <input
+              type="text"
+              id="delivery_address"
+              name="delivery_address"
+              value="{{ order.delivery_address }}"
+              required
+            />
+          </td>
+        </tr>
+      </table>
+      <input class="btn-2009" type="submit" value="Save Changes" />
+      <a class="btn-2009" href="/admin2009/orders/{{ order.order_id }}">Cancel</a>
+    </form>
+    {% else %}
+    <h2 style="margin-top:0;">Order Record Summary (#{{ order.order_id }})</h2>
+    <table>
+      <tr>
+        <th>Order ID</th>
+        <td>#{{ order.order_id }}</td>
+      </tr>
+      <tr>
+        <th>Customer Name</th>
+        <td>{{ order.customer_name }}</td>
+      </tr>
+      <tr>
+        <th>Items</th>
+        <td>{{ order.items_summary }}</td>
+      </tr>
+      <tr>
+        <th>Dispatch Status</th>
+        <td>{{ order.status }}</td>
+      </tr>
+      <tr>
+        <th>Delivery Address</th>
+        <td id="saved-delivery-address"><strong>{{ order.delivery_address }}</strong></td>
+      </tr>
+      <tr>
+        <th>Last Updated Via</th>
+        <td>{{ order.updated_via }}</td>
+      </tr>
+    </table>
+    <a class="btn-2009" href="/admin2009/orders/{{ order.order_id }}/edit">Edit Delivery Address</a>
+    <a class="btn-2009" href="/admin2009/orders">Back to Orders List</a>
+    {% endif %}
+  </div>
+</body>
+</html>

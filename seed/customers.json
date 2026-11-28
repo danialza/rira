@@ -1,0 +1,12 @@
+[
+  {
+    "customer_id": "sara",
+    "name": "Sara Rahimi",
+    "preferred_language": "fa",
+    "accessibility_profile": "screen-free voice user (blindfolded / low-vision workflow)",
+    "active_order_id": "1042",
+    "old_address": "14 Bishopsgate, City of London, London EC2N 4BQ",
+    "new_delivery_address": "Flat 4B, 82 Great Eastern St, Shoreditch, London EC2A 3JL",
+    "notes": "Customer Sara Rahimi speaks Persian (Farsi). Her active order #1042 needs delivery address updated to Flat 4B, 82 Great Eastern St, Shoreditch, London EC2A 3JL."
+  }
+]

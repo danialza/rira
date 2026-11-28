@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>RiRA glow</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+    body { opacity: 0; transition: opacity 420ms ease; font-family: "SF Pro Text", -apple-system, sans-serif; }
+    body.active { opacity: 1; }
+
+    /* Screen edge: "RiRA is in control" */
+    #edge {
+      position: fixed; inset: 0; border-radius: 14px; pointer-events: none;
+      box-shadow:
+        inset 0 0 0 3px rgba(186, 142, 255, 0.95),
+        inset 0 0 34px 8px rgba(150, 100, 255, 0.62),
+        inset 0 0 120px 24px rgba(96, 120, 255, 0.24);
+      animation: edgeBreath 2.6s ease-in-out infinite, hue 9s linear infinite;
+    }
+    @keyframes edgeBreath { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+    @keyframes hue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(40deg); } }
+
+    /* Active app window */
+    #win {
+      position: fixed; left: 0; top: 0; width: 0; height: 0; border-radius: 12px; pointer-events: none;
+      box-shadow: 0 0 0 2px rgba(190, 150, 255, 0.95), 0 0 22px 6px rgba(140, 96, 255, 0.55),
+                  0 0 60px 16px rgba(96, 120, 255, 0.22);
+      transition: left 220ms ease, top 220ms ease, width 220ms ease, height 220ms ease, opacity 220ms ease;
+      opacity: 0;
+    }
+    #win.show { opacity: 1; }
+    #win-label {
+      position: absolute; left: 10px; top: -30px; padding: 4px 11px 4px 9px; border-radius: 999px;
+      background: rgba(22, 20, 34, 0.92); color: #E9DDFF; font-size: 12px; font-weight: 600; letter-spacing: 0.2px;
+      box-shadow: 0 0 0 1px rgba(190, 150, 255, 0.55), 0 6px 18px rgba(0, 0, 0, 0.35); white-space: nowrap;
+    }
+    #win-label::before { content: "✦ "; color: #C9A6FF; }
+
+    /* Pointer halo */
+    #cursor {
+      position: fixed; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+      pointer-events: none; border: 2px solid rgba(214, 186, 255, 0.95);
+      box-shadow: 0 0 16px 5px rgba(150, 108, 255, 0.62), inset 0 0 12px 2px rgba(150, 108, 255, 0.35);
+      animation: pulse 1.6s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.14; } }
+  </style>
+</head>
+<body>
+  <div id="edge"></div>
+  <div id="win"><span id="win-label"></span></div>
+  <div id="cursor"></div>
+  <script src="../dist/renderer/halo.js"></script>
+</body>
+</html>

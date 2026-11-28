@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="geminiRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="45%" stop-color="#9B72CB" />
+      <stop offset="100%" stop-color="#D96570" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="28" fill="#0B0C10" stroke="url(#geminiRing)" stroke-width="2.5" />
+  <rect x="21" y="25" width="4.5" height="12" rx="2.25" fill="#E8EAED" />
+  <rect x="38.5" y="25" width="4.5" height="12" rx="2.25" fill="#E8EAED" />
+</svg>

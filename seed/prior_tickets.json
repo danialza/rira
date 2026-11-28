@@ -1,0 +1,40 @@
+[
+  {
+    "id": "TKT-101",
+    "order_id": "1038",
+    "customer_name": "Liam O'Connor",
+    "tag": "update-address-freeze",
+    "title": "Cannot update shipping address on Order #1038 — spinner never stops",
+    "status": "open",
+    "minutes_ago": 18,
+    "steps": [
+      "Opened /shop/orders/1038",
+      "Typed new London delivery address",
+      "Clicked Update Address control",
+      "Spinner stayed stuck indefinitely with no network completion"
+    ],
+    "accessibility_issues": [
+      "Update Address control is a <div> without role='button' or keyboard focus"
+    ],
+    "share_url": null
+  },
+  {
+    "id": "TKT-102",
+    "order_id": "1040",
+    "customer_name": "Amira Patel",
+    "tag": "update-address-freeze",
+    "title": "Update Address button freezes on loading spinner (Order #1040)",
+    "status": "open",
+    "minutes_ago": 9,
+    "steps": [
+      "Navigated to /shop/orders/1040",
+      "Changed delivery address field",
+      "Clicked Update Address",
+      "UI locked in infinite loading spinner for >15s"
+    ],
+    "accessibility_issues": [
+      "Clickable div.btn lacks ARIA role='button' and accessible label"
+    ],
+    "share_url": null
+  }
+]

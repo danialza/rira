@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RiRA</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="root-stack">
+    <!-- Larger Minimalist Artistic Notch Capsule (Left-click: Voice, Right-click: Playful Trick!) -->
+    <div id="milo-pill" class="interactive state-idle" title="⌥ Space / Click to Talk · Right-click or wiggle mouse to play!">
+      <!-- Living Kinetic Light Orb + Cursor-Tracking 3D Eyes -->
+      <div id="core-shell" class="core-shell">
+        <div id="halo-ring" class="halo-ring"></div>
+
+        <!-- Floating Geometric Sparkles for Joyful Moments -->
+        <div id="sparkle-layer" class="sparkle-layer" aria-hidden="true">
+          <span class="spark sp-1">✦</span>
+          <span class="spark sp-2">✧</span>
+          <span class="spark sp-3">✦</span>
+        </div>
+
+        <div id="core-inner" class="core-inner">
+          <svg id="milo-glyph" viewBox="0 0 52 52" width="46" height="46">
+            <defs>
+              <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF8BCB" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#FF8BCB" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- 3D Parallax Face Rig (tracks global macOS cursor smoothly!) -->
+            <g id="face-rig">
+              <!-- Warm Rosy Cheek Glow (visible when happy / giggling / petted) -->
+              <ellipse id="blush-left" class="cheek-blush" cx="14.5" cy="31.2" rx="4.8" ry="2.9" fill="url(#blushGrad)" />
+              <ellipse id="blush-right" class="cheek-blush" cx="37.5" cy="31.2" rx="4.8" ry="2.9" fill="url(#blushGrad)" />
+
+              <!-- Crisp Architectural Pill Eyes -->
+              <g id="eyes-normal">
+                <g id="eye-wrap-left">
+                  <rect id="eye-left" class="eye-pill" x="14.6" y="17.8" width="5.2" height="13.8" rx="2.6" />
+                </g>
+                <g id="eye-wrap-right">
+                  <rect id="eye-right" class="eye-pill" x="32.2" y="17.8" width="5.2" height="13.8" rx="2.6" />
+                </g>
+              </g>
+
+              <!-- Happy Crescent Eyes (^ ^) for Giggle / Petting / Joy -->
+              <g id="eyes-happy" class="eyes-happy">
+                <path id="happy-arc-left" d="M 13.0 26.8 Q 16.9 19.2 20.8 26.8" fill="none" stroke="#F8F9FA" stroke-width="3.2" stroke-linecap="round" />
+                <path id="happy-arc-right" d="M 31.2 26.8 Q 35.1 19.2 39.0 26.8" fill="none" stroke="#F8F9FA" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+
+              <!-- Minimalist Expressive Micro-Mouth -->
+              <path id="micro-mouth" class="micro-mouth" d="M 23.2 34.6 Q 26.0 37.0 28.8 34.6" fill="none" stroke="#F8F9FA" stroke-width="2.1" stroke-linecap="round" />
+            </g>
+
+            <!-- Verified Loop Checkmark Overlay -->
+            <path id="glyph-check" class="glyph-check" d="M 16.5 26.8 L 23.2 33.2 L 35.8 19.8" fill="none" stroke="#81C995" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Crisp Larger Wordmark & Status -->
+      <div class="meta-col">
+        <div class="top-row">
+          <span class="wordmark">RiRA</span>
+          <span class="dot-sep"></span>
+          <span id="state-badge" class="state-label">Ready</span>
+        </div>
+        <div id="hint-line" class="sub-hint">⌥ Space · Voice</div>
+      </div>
+
+      <!-- Larger 5-Bar Silk Harmonic Audio Visualizer -->
+      <div id="harmonic-wave" class="harmonic-wave" aria-hidden="true">
+        <span class="wbar" id="wb-0"></span>
+        <span class="wbar" id="wb-1"></span>
+        <span class="wbar" id="wb-2"></span>
+        <span class="wbar" id="wb-3"></span>
+        <span class="wbar" id="wb-4"></span>
+      </div>
+    </div>
+
+    <!-- Frosted Bilingual Subtitle Ribbon -->
+    <div id="caption-box" class="caption-box hidden">
+      <div id="caption-original" class="caption-original"></div>
+      <div id="caption-english" class="caption-english"></div>
+    </div>
+
+    <!-- Material 3 Tonal Human-in-the-Loop Confirmation Card -->
+    <div id="confirm-card" class="confirm-card interactive hidden">
+      <div class="confirm-header">
+        <span class="shield-dot"></span>
+        <span>Action Approval Required</span>
+      </div>
+      <div class="confirm-text" id="confirm-text"></div>
+      <div class="confirm-actions">
+        <button id="btn-approve" class="m3-btn-filled">Confirm · Yes</button>
+        <button id="btn-cancel" class="m3-btn-tonal">Cancel · No</button>
+      </div>
+    </div>
+
+    <!-- Minimal Material 3 Tonal Toast -->
+    <div id="event-toast" class="event-toast interactive hidden">
+      <span id="toast-pill" class="toast-pill">TICKET</span>
+      <span id="toast-title" class="toast-title"></span>
+    </div>
+  </div>
+
+  <script src="../dist/renderer/captions.js"></script>
+  <script src="../dist/renderer/avatar.js"></script>
+</body>
+</html>

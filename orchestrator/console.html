@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiRA Studio — Google Material 3 Workspace & Web Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Google Material Design 3 Token System (Light Default + Dark Gemini Mode) */
+    :root {
+      --md-bg: #f8fafd;
+      --md-surface: #ffffff;
+      --md-surface-low: #f0f4f9;
+      --md-surface-high: #e9eef6;
+      --md-primary: #0b57d0;
+      --md-primary-hover: #0842a0;
+      --md-primary-container: #d3e3fd;
+      --md-on-primary-container: #041e49;
+      --md-secondary-container: #e8def8;
+      --md-on-secondary-container: #1d192b;
+      --md-on-surface: #1f1f1f;
+      --md-on-surface-variant: #444746;
+      --md-outline: #c4c7c5;
+      --md-outline-variant: #e1e3e1;
+      --md-green-bg: #ceead6;
+      --md-green-fg: #0d652d;
+      --md-amber-bg: #fef7e0;
+      --md-amber-border: #fbbc04;
+      --md-amber-fg: #b06000;
+      --md-red-bg: #f9dedc;
+      --md-red-fg: #b3261e;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 16px rgba(11, 87, 208, 0.04);
+    }
+
+    body.dark {
+      --md-bg: #131314;
+      --md-surface: #1e1f20;
+      --md-surface-low: #282a2c;
+      --md-surface-high: #333537;
+      --md-primary: #a8c7fa;
+      --md-primary-hover: #d3e3fd;
+      --md-primary-container: #0842a0;
+      --md-on-primary-container: #d3e3fd;
+      --md-secondary-container: #4a4458;
+      --md-on-secondary-container: #e8def8;
+      --md-on-surface: #e3e3e3;
+      --md-on-surface-variant: #c4c7c5;
+      --md-outline: #444746;
+      --md-outline-variant: #333537;
+      --md-green-bg: rgba(129, 201, 149, 0.18);
+      --md-green-fg: #81c995;
+      --md-amber-bg: rgba(253, 214, 99, 0.14);
+      --md-amber-border: #fdd663;
+      --md-amber-fg: #fdd663;
+      --md-red-bg: rgba(242, 139, 130, 0.2);
+      --md-red-fg: #f28b82;
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Inter", "Vazirmatn", -apple-system, sans-serif;
+      background: var(--md-bg);
+      color: var(--md-on-surface);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Google Workspace / AI Studio App Bar */
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      min-height: 64px;
+      padding: 10px 28px;
+      background: var(--md-bg);
+      border-bottom: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gemini-spark {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4285F4 0%, #9B72CB 52%, #D96570 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .app-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .state-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .state-chip.incident { background: var(--md-red-bg); color: var(--md-red-fg); }
+    .state-chip.confirm { background: var(--md-amber-bg); color: var(--md-amber-fg); }
+    .state-chip.success { background: var(--md-green-bg); color: var(--md-green-fg); }
+
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-actions .btn { padding: 7px 13px; font-size: 12.5px; }
+
+    /* Material 3 Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.16s ease;
+    }
+    .btn-filled {
+      background: var(--md-primary);
+      color: #ffffff;
+    }
+    body.dark .btn-filled { color: #041e49; }
+    .btn-filled:hover { filter: brightness(1.08); }
+    .btn-tonal {
+      background: var(--md-surface-low);
+      color: var(--md-on-surface);
+      border: 1px solid var(--md-outline-variant);
+    }
+    .btn-tonal:hover { background: var(--md-surface-high); }
+    .btn-purple {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+    .btn-danger {
+      background: var(--md-red-bg);
+      color: var(--md-red-fg);
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 28px 56px;
+    }
+
+    /* Guided Zero-API Walkthrough Strip */
+    .walkthrough-bar {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 20px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .zero-api-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--md-green-fg);
+      background: var(--md-green-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .step-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Confirmation Banner */
+    .confirm-banner {
+      display: none;
+      background: var(--md-amber-bg);
+      border: 1.5px solid var(--md-amber-border);
+      border-radius: 20px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .confirm-banner.visible { display: flex; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+    .m3-card {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .m3-card h2 {
+      margin: 0 0 6px 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .m3-sub {
+      margin: 0 0 16px 0;
+      font-size: 13px;
+      color: var(--md-on-surface-variant);
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-on-surface-variant);
+      margin-bottom: 6px;
+    }
+    input, textarea {
+      width: 100%;
+      background: var(--md-surface-low);
+      color: var(--md-on-surface);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--md-primary);
+      background: var(--md-surface);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--md-outline-variant);
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--md-surface-low);
+      color: var(--md-on-surface-variant);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--md-outline-variant);
+      font-size: 13px;
+      gap: 12px;
+    }
+    .kv-row:last-child { border-bottom: none; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      color: var(--md-primary);
+    }
+
+    #log-box {
+      max-height: 410px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .log-item {
+      background: var(--md-surface-low);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+    }
+    .log-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand-row">
+      <div class="gemini-spark">✦</div>
+      <span class="app-title">RiRA Studio</span>
+      <span class="state-chip" id="live-state">IDLE</span>
+    </div>
+
+    <div class="nav-actions">
+      <a href="http://127.0.0.1:8001/shop" target="_blank" class="btn btn-tonal">🛍️ Storefront (/shop)</a>
+      <a href="http://127.0.0.1:8001/shop/orders/1042" target="_blank" class="btn btn-tonal">📦 Order #1042</a>
+      <a href="http://127.0.0.1:8001/admin2009" target="_blank" class="btn btn-tonal">🏛️ 2009 Panel</a>
+      <a href="/mock/desk" target="_blank" class="btn btn-tonal">📋 Triage Board</a>
+      <a href="https://app.incident.io/riraglobal/dashboard" target="_blank" class="btn btn-tonal">🚨 incident.io</a>
+      <a href="https://platform.cognee.ai/onboarding" target="_blank" class="btn btn-purple">🧠 Cognee Cloud</a>
+      <button class="btn btn-tonal" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+      <button class="btn btn-tonal" onclick="resetStage()">↺ Reset (⌘⇧R)</button>
+      <button class="btn btn-danger" onclick="emergencyStop()">■ Stop</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Zero-API Interactive Walkthrough Strip -->
+    <section class="walkthrough-bar">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="zero-api-badge" id="api-readiness-pill">✓ Zero-API Test Mode Ready</span>
+        <span style="font-size:13px; color:var(--md-on-surface-variant);">
+          Test the entire 3-minute closed loop or browse real websites right now — even before adding API keys:
+        </span>
+      </div>
+      <div class="step-pills">
+        <button class="btn btn-tonal" onclick="quickRun('RiRA, please change my delivery address on order 1042')">1 · Act 1 (Customer EN)</button>
+        <button class="btn btn-tonal" onclick="quickRun('Yes, go ahead')">2 · Approve (Yes)</button>
+        <button class="btn btn-tonal" onclick="quickRun('RiRA, where are we and what just fired?')">3 · Act 2 (Where are we?)</button>
+        <button class="btn btn-tonal" onclick="quickRun('Yes, unblock their orders')">4 · Fix via MCP &amp; Verify</button>
+        <button class="btn btn-purple" onclick="runWorkstationFix()">5 · 💻 H Workstation Code Patch</button>
+      </div>
+    </section>
+
+    <!-- Human-in-the-loop Confirmation Banner -->
+    <div id="confirm-banner" class="confirm-banner">
+      <div>
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--md-amber-fg);">Human Confirmation Gate (@tool confirm)</div>
+        <div style="font-weight:600; font-size:14.5px; margin-top:3px;" id="confirm-msg">Confirmation requested</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" style="background:#fbbc04; color:#1f1f1f;" onclick="replyConfirm(true)">Confirm · بله</button>
+        <button class="btn btn-tonal" onclick="replyConfirm(false)">Cancel · لغو</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <!-- Universal Task Card -->
+        <section class="m3-card">
+          <h2>Universal Web & macOS Command</h2>
+          <p class="m3-sub">Speak or type in Persian or English. Works on any live website, your active Chrome/Safari tab, or your Mac desktop.</p>
+
+          <label>Target Website URL (optional — leave empty to auto-detect site, search web, or use active tab)</label>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input id="target-url" style="margin-bottom:0;" placeholder="https://news.ycombinator.com, https://en.wikipedia.org, or CURRENT_TAB" />
+            <button class="btn btn-tonal" style="white-space:nowrap;" onclick="useActiveTab()">Use Active Tab</button>
+          </div>
+
+          <label>Prompt / Instruction</label>
+          <textarea id="prompt-input" rows="3" placeholder="e.g. RiRA, open Hacker News and summarize the top 3 stories right now..."></textarea>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-filled" onclick="sendCommand()">✦ Run RiRA</button>
+            <button class="btn btn-tonal" onclick="steerLiveSession()" title="Redirect a running H Cloud or Playwright session mid-flight">↪ Steer Mid-Run</button>
+            <button class="btn btn-tonal" id="web-speech-en" onclick="startZeroApiVoice('en-US')">🎙️ Speak English</button>
+            <button class="btn btn-tonal" id="web-speech-fa" dir="rtl" onclick="startZeroApiVoice('fa-IR')">🎙️ فارسی</button>
+          </div>
+
+          <div class="chips">
+            <span class="chip" onclick="preset('RiRA, open Hacker News and tell me the top 3 stories today', 'https://news.ycombinator.com')">🌐 Hacker News Live</span>
+            <span class="chip" onclick="preset('Summarize Alan Turing and run a WCAG accessibility audit on the page', 'https://en.wikipedia.org/wiki/Alan_Turing')">🌐 Wikipedia + WCAG Audit</span>
+            <span class="chip" onclick="preset('Summarize my currently open browser tab and check its accessibility', 'CURRENT_TAB')">🧭 Active Chrome/Safari Tab</span>
+            <span class="chip" onclick="preset('RiRA, what app, window, and Git repo am I looking at on my Mac right now?', '')">🖥️ Live Mac Screen &amp; Git</span>
+          </div>
+        </section>
+
+        <!-- Dynamic Portal -> MCP Compiler Card -->
+        <section class="m3-card">
+          <h2>Portal-to-MCP Compiler</h2>
+          <p class="m3-sub">Point RiRA at any no-API web portal to discover its forms safely and register a callable FastMCP tool.</p>
+
+          <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:10px;">
+            <div>
+              <label>Portal URL</label>
+              <input id="mcp-url" placeholder="http://127.0.0.1:8001/admin2009 or CURRENT_TAB" />
+            </div>
+            <div>
+              <label>Capability to Learn</label>
+              <input id="mcp-cap" placeholder="Edit customer order delivery address" />
+            </div>
+          </div>
+          <button class="btn btn-purple" onclick="learnMcp()">⚡ Discover & Register MCP Tool</button>
+
+          <div id="mcp-list" style="margin-top:16px;"></div>
+        </section>
+      </div>
+
+      <div>
+        <!-- Live macOS & Provider Telemetry -->
+        <section class="m3-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 style="margin:0;">Live macOS & Runtime Telemetry</h2>
+            <button class="btn btn-tonal" style="padding:5px 12px; font-size:12px;" onclick="refreshMacContext()">Refresh</button>
+          </div>
+          <div id="mac-ctx">Loading live Mac context...</div>
+        </section>
+
+        <!-- Unified Live Hackathon APIs & Credit Guard (H Company + ElevenLabs 10k + Cognee Cloud) -->
+        <section class="m3-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <h2 style="margin:0;">⚡ Live Hackathon APIs &amp; Credit Guard</h2>
+            <button class="btn btn-tonal" style="padding:4px 11px; font-size:11.5px;" onclick="probeLiveApis()">↻ Check Credits</button>
+          </div>
+          <p class="m3-sub">
+            Paste your keys once below (saved to <code>.env</code> &amp; hot-reloaded instantly — leave any field blank to keep its current value).
+          </p>
+
+          <!-- Live Provider Pills -->
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+            <span class="chip" id="pill-h" style="cursor:default;">H Agents: Stand-in</span>
+            <span class="chip" id="pill-eleven" style="cursor:default;">Voice: Neural Ava</span>
+            <span class="chip" id="cognee-mode-pill" style="cursor:default;">Cognee: SimpleMemory</span>
+            <span class="chip" id="pill-incidentio" style="cursor:default;">Incidents: Stand-in</span>
+          </div>
+
+          <!-- 1. H Company + Public Tunnel for :8001 -->
+          <label>1 · H Company API Key (<code>HAI_API_KEY</code> — auto EU/US failover, 3 parallel sessions)</label>
+          <input id="inp-hai-key" type="password" style="margin-bottom:8px;" placeholder="Paste HAI_API_KEY..." />
+
+          <label>Public Demo App URL for H Cloud Browsers (<code>DEMO_BASE_URL</code> — needed so H Cloud reaches :8001)</label>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input id="inp-demo-url" style="margin-bottom:0;" placeholder="https://xxxx.trycloudflare.com" />
+            <button class="btn btn-tonal" style="white-space:nowrap; padding:8px 13px; font-size:12px;" onclick="autoStartTunnel()">🌐 Auto-Tunnel :8001</button>
+          </div>
+
+          <!-- 2. Natural Conversational Voice (ElevenLabs 0.5x + Free Neural Ava Fallback) -->
+          <label>2 · ElevenLabs API Key (<code>ELEVENLABS_API_KEY</code> — Jessica 0.5x conversational + free Neural Ava fallback)</label>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input id="inp-eleven-key" type="password" style="margin-bottom:0;" placeholder="Paste sk_... ElevenLabs API Key" />
+            <button class="btn btn-tonal" style="white-space:nowrap; padding:8px 13px; font-size:12px;" onclick="testElevenVoice()">🔊 Test Natural EN Voice</button>
+          </div>
+
+          <!-- 3. Cognee Cloud Onboarding -->
+          <label>3 · Cognee Cloud (<a href="https://platform.cognee.ai/onboarding" target="_blank" style="color:var(--md-primary); text-decoration:underline;">platform.cognee.ai/onboarding</a> — free tokens included!)</label>
+          <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:8px;">
+            <input id="cognee-url" style="margin-bottom:10px;" placeholder="https://your-tenant.aws.cognee.ai" />
+            <input id="cognee-key" type="password" style="margin-bottom:10px;" placeholder="Cognee X-Api-Key" />
+          </div>
+
+          <!-- Optional OpenAI Vision/Router Key -->
+          <label>Optional · OpenAI API Key (<code>OPENAI_API_KEY</code> — for live Mac screenshot vision in Act 2)</label>
+          <input id="inp-openai-key" type="password" style="margin-bottom:12px;" placeholder="sk-... (optional)" />
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-filled" onclick="saveAndVerifyApis()">💾 Save &amp; Activate Live APIs</button>
+            <button class="btn btn-tonal" onclick="testCogneeGraph()">🔍 Test Graph</button>
+            <a href="https://platform.cognee.ai/onboarding" target="_blank" class="btn btn-purple">↗ Cognee Onboarding</a>
+          </div>
+        </section>
+
+        <!-- Real-Time Stream -->
+        <section class="m3-card">
+          <h2>Live Activity & Bilingual Captions</h2>
+          <p class="m3-sub">Synchronized in real time with the floating RiRA Notch Avatar.</p>
+          <div id="log-box"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let activeConfirmId = "latest";
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("theme-btn").textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    }
+
+    function addLog(tag, text) {
+      const box = document.getElementById("log-box");
+      const el = document.createElement("div");
+      el.className = "log-item";
+      const safe = String(text || "").replace(/</g, "&lt;");
+      el.innerHTML = `<span class="log-tag">${tag}</span><span>${safe}</span>`;
+      box.prepend(el);
+    }
+
+    function preset(cmd, url) {
+      document.getElementById("prompt-input").value = cmd;
+      document.getElementById("target-url").value = url || "";
+    }
+
+    async function quickRun(text) {
+      addLog("YOU", text);
+      await fetch("/text/turn", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, target_url: null })
+      });
+    }
+
+    async function useActiveTab() {
+      const r = await fetch("/mac/context");
+      const d = await r.json();
+      document.getElementById("target-url").value = (d.browser_tab && d.browser_tab.url) || "CURRENT_TAB";
+    }
+
+    async function sendCommand() {
+      const text = document.getElementById("prompt-input").value.trim();
+      const target_url = document.getElementById("target-url").value.trim() || null;
+      if (!text) return;
+      addLog("YOU", text + (target_url ? ` → ${target_url}` : ""));
+      await fetch("/text/turn", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, target_url })
+      });
+    }
+
+    async function steerLiveSession() {
+      const draft = document.getElementById("prompt-input").value.trim();
+      const message = draft || window.prompt("Redirect active H session mid-run (e.g. 'Focus on the top 2 items only'):", "");
+      if (!message) return;
+      addLog("STEER ↪", message);
+      const r = await fetch("/steer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        addLog("STEER INFO", d.detail || "No live session currently running to steer.");
+      }
+    }
+
+    async function runWorkstationFix() {
+      addLog("WORKSTATION", "Booting H Cloud Workstation (Early Access) to patch src/OrderSettings.tsx...");
+      const r = await fetch("/debug/workstation-fix?wait=true", { method: "POST" });
+      const d = await r.json();
+      const res = d.result || {};
+      if (res.unified_diff) {
+        const box = document.getElementById("log-box");
+        const el = document.createElement("div");
+        el.className = "log-item";
+        const safeDiff = String(res.unified_diff).replace(/</g, "&lt;");
+        el.innerHTML = `<span class="log-tag">GIT PATCH (${res.runner || "workstation"})</span>` +
+          `<div style="margin-top:6px; font-weight:600;">${String(res.summary || "").replace(/</g, "&lt;")}</div>` +
+          `<pre style="margin:8px 0 0; padding:10px; border-radius:10px; background:var(--md-bg); overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.45;">${safeDiff}</pre>`;
+        box.prepend(el);
+      }
+    }
+
+    // Zero-API Voice Input via Browser Web Speech API (works in Chrome/Safari with 0 keys!)
+    let activeSpeechRec = null;
+    function startZeroApiVoice(langCode) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        // Fallback to server /voice/turn upload if browser lacks SpeechRecognition
+        toggleServerAudioUpload();
+        return;
+      }
+      if (activeSpeechRec) {
+        activeSpeechRec.stop();
+        activeSpeechRec = null;
+        return;
+      }
+      const rec = new SpeechRec();
+      activeSpeechRec = rec;
+      rec.lang = langCode;
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      const btnId = langCode.startsWith("fa") ? "web-speech-fa" : "web-speech-en";
+      const btn = document.getElementById(btnId);
+      const origLabel = btn.textContent;
+      btn.textContent = "⏺ Listening... Speak now";
+
+      rec.onresult = async (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        document.getElementById("prompt-input").value = transcript;
+        addLog("VOICE (" + langCode + ")", transcript);
+        await quickRun(transcript);
+      };
+      rec.onerror = (ev) => addLog("VOICE INFO", `Browser speech status: ${ev.error}`);
+      rec.onend = () => {
+        btn.textContent = origLabel;
+        activeSpeechRec = null;
+      };
+      rec.start();
+    }
+
+    async function toggleServerAudioUpload() {
+      addLog("INFO", "Web Speech API unavailable in this webview; use Chrome/Safari or set ELEVENLABS_API_KEY / OPENAI_API_KEY for Notch ⌥Space voice.");
+    }
+
+    async function learnMcp() {
+      const portal_url = document.getElementById("mcp-url").value.trim() || "CURRENT_TAB";
+      const capability = document.getElementById("mcp-cap").value.trim();
+      if (!capability) return;
+      addLog("MCP LEARN", `Exploring ${portal_url}: ${capability}`);
+      const r = await fetch("/mcp/learn", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ portal_url, capability })
+      });
+      const d = await r.json();
+      addLog("MCP READY", `Registered ${d.tool.tool_name} (${(d.tool.params || []).join(", ")})`);
+      loadMcpTools();
+    }
+
+    async function loadMcpTools() {
+      const r = await fetch("/mcp/tools");
+      const d = await r.json();
+      document.getElementById("mcp-list").innerHTML = (d.tools || []).map(t => {
+        const sampleParams = {};
+        (t.params || []).forEach(p => {
+          sampleParams[p] = p === "order_id" ? "1042" : (p === "address" ? "Flat 4B, 82 Great Eastern St, Shoreditch, London EC2A 3JL" : "");
+        });
+        const encodedSample = encodeURIComponent(JSON.stringify(sampleParams));
+        return `
+        <div class="kv-row">
+          <div>
+            <span class="mono" style="font-weight:600;">${t.tool_name}</span>
+            <div style="color:var(--md-on-surface-variant); font-size:12px; margin-top:2px;">${t.panel_url} · params: (${(t.params || []).join(", ")})</div>
+          </div>
+          <button class="btn btn-tonal" style="padding:6px 14px; font-size:12px;" onclick="promptAndRunMcp('${t.tool_name}', '${encodedSample}')">▶ Run Tool</button>
+        </div>`;
+      }).join("");
+    }
+
+    async function promptAndRunMcp(toolName, encodedSample) {
+      const defaultJson = decodeURIComponent(encodedSample);
+      const raw = window.prompt(`Parameters JSON for MCP tool '${toolName}':`, defaultJson);
+      if (!raw) return;
+      try {
+        const params = JSON.parse(raw);
+        addLog("MCP RUN", `${toolName}(${JSON.stringify(params)})`);
+        const r = await fetch("/mcp/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tool_name: toolName, params })
+        });
+        const d = await r.json();
+        addLog("MCP DONE", JSON.stringify(d.result));
+      } catch (err) {
+        addLog("ERROR", `Invalid JSON parameters: ${err}`);
+      }
+    }
+
+    async function refreshMacContext() {
+      const [rCtx, rHealth] = await Promise.all([fetch("/mac/context"), fetch("/health")]);
+      const d = await rCtx.json();
+      const h = await rHealth.json();
+      const p = h.providers || {};
+      const ms = h.memory_status || {};
+      const cogPill = document.getElementById("cognee-mode-pill");
+      if (cogPill) {
+        cogPill.textContent = ms.mode === "cognee_cloud" ? "☁️ Cognee Cloud Live" : (ms.mode === "cognee_local" ? "🧠 Cognee Local" : "Cognee: SimpleMemory");
+      }
+      const pillH = document.getElementById("pill-h");
+      if (pillH) {
+        pillH.textContent = h.has_hai_key
+          ? (h.demo_url_is_public ? "✓ H Cloud + Tunnel Ready" : "⚠️ H Key Set (Needs Tunnel for :8001)")
+          : "H Agents: Local Stand-in";
+      }
+      const pillEl = document.getElementById("pill-eleven");
+      if (pillEl) {
+        const clips = (h.tts_cache && h.tts_cache.cached_clips) || 0;
+        pillEl.textContent = h.has_elevenlabs_key
+          ? `✓ Natural Voice Live (Cache: ${clips})`
+          : `✓ Neural Ava Voice ($0 · Cache: ${clips})`;
+      }
+      const pillInc = document.getElementById("pill-incidentio");
+      if (pillInc) {
+        const incSt = h.incidents_status || {};
+        pillInc.textContent = incSt.configured ? "🚨 incident.io + Slack Live" : "Incidents: MiniIncident";
+      }
+      const topReadyPill = document.getElementById("api-readiness-pill");
+      if (topReadyPill && (h.has_hai_key || h.has_elevenlabs_key || ms.mode === "cognee_cloud")) {
+        topReadyPill.textContent = "⚡ Live Hackathon APIs Active";
+      }
+      const demoUrlInp = document.getElementById("inp-demo-url");
+      if (demoUrlInp && !demoUrlInp.value && h.demo_base_url && h.demo_url_is_public) {
+        demoUrlInp.value = h.demo_base_url;
+      }
+      const cogUrlEl = document.getElementById("cognee-url");
+      if (cogUrlEl && !cogUrlEl.value && ms.service_url) {
+        cogUrlEl.value = ms.service_url;
+      }
+      document.getElementById("mac-ctx").innerHTML = `
+        <div class="kv-row"><span>Frontmost Mac App</span><span class="mono">${d.frontmost_app || "—"}</span></div>
+        <div class="kv-row"><span>Active Window</span><span class="mono">${(d.window_title || "—").slice(0, 44)}</span></div>
+        <div class="kv-row"><span>Browser Tab (${(d.browser_tab && d.browser_tab.browser) || "none"})</span><span class="mono">${((d.browser_tab && d.browser_tab.url) || "—").slice(0, 40)}</span></div>
+        <div class="kv-row"><span>Local Git Repo</span><span class="mono">${(d.git && d.git.repo_name) || "—"} · ${(d.git && d.git.branch) || "—"}</span></div>
+        <div class="kv-row"><span>Web Runner</span><span class="mono">${d.runner_mode} (max=${h.h_max_concurrent || 3})</span></div>
+        <div class="kv-row"><span>Memory / Voice</span><span class="mono">${p.memory} · ${p.voice_tts}</span></div>
+      `;
+    }
+
+    async function saveAndVerifyApis() {
+      const payload = {
+        hai_api_key: document.getElementById("inp-hai-key").value.trim() || null,
+        demo_base_url: document.getElementById("inp-demo-url").value.trim() || null,
+        elevenlabs_api_key: document.getElementById("inp-eleven-key").value.trim() || null,
+        cognee_service_url: document.getElementById("cognee-url").value.trim() || null,
+        cognee_api_key: document.getElementById("cognee-key").value.trim() || null,
+        openai_api_key: document.getElementById("inp-openai-key").value.trim() || null,
+        seed_cognee: true
+      };
+      addLog("API HUB", "Saving & probing live API keys...");
+      const r = await fetch("/apis/configure", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const d = await r.json();
+      if (!r.ok) {
+        addLog("API ERROR", d.detail || JSON.stringify(d));
+        return;
+      }
+      renderApiProbeLogs(d);
+      // Clear secret password inputs once saved
+      ["inp-hai-key", "inp-eleven-key", "cognee-key", "inp-openai-key"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      refreshMacContext();
+    }
+
+    async function probeLiveApis() {
+      addLog("API PROBE", "Checking H Agents, ElevenLabs credits, and Cognee Cloud status...");
+      const r = await fetch("/apis/status?probe_live=true");
+      const d = await r.json();
+      renderApiProbeLogs(d);
+      refreshMacContext();
+    }
+
+    function renderApiProbeLogs(d) {
+      if (d.h_company && d.h_company.configured) {
+        addLog("H AGENTS", d.h_company.ok
+          ? `Connected! ${d.h_company.agents_count} agents visible · DEMO_BASE_URL=${d.h_company.demo_base_url} (${d.h_company.demo_url_is_public ? "Public ✓" : "Localhost — click Auto-Tunnel for Order #1042!"})`
+          : `Error: ${d.h_company.error}`);
+      }
+      if (d.elevenlabs && d.elevenlabs.configured) {
+        const el = d.elevenlabs;
+        const pillEl = document.getElementById("pill-eleven");
+        if (el.ok && el.credits_remaining !== null && el.credits_remaining !== undefined) {
+          const msg = `${el.credits_remaining.toLocaleString()} / ${el.credits_limit.toLocaleString()} credits left (${el.tier}) · Cached clips: ${el.cached_clips}`;
+          addLog("ELEVENLABS", msg);
+          if (pillEl) pillEl.textContent = `✓ ElevenLabs: ${el.credits_remaining.toLocaleString()} left`;
+        } else {
+          addLog("ELEVENLABS", el.ok ? `Connected (${el.note || el.tier}) · Cached clips: ${el.cached_clips}` : `Error: ${el.error}`);
+        }
+      }
+      if (d.cognee) {
+        addLog("COGNEE", `Mode: ${d.cognee.mode}${d.cognee.service_url ? " (" + d.cognee.service_url + ")" : ""}`);
+      }
+    }
+
+    async function autoStartTunnel() {
+      addLog("TUNNEL", "Starting public trycloudflare.com tunnel for localhost:8001...");
+      const r = await fetch("/apis/tunnel/start", { method: "POST" });
+      const d = await r.json();
+      if (!r.ok) {
+        addLog("TUNNEL INFO", d.detail || JSON.stringify(d));
+        return;
+      }
+      document.getElementById("inp-demo-url").value = d.tunnel_url;
+      addLog("TUNNEL READY", `Public URL active & saved to DEMO_BASE_URL: ${d.tunnel_url}`);
+      refreshMacContext();
+    }
+
+    async function testElevenVoice() {
+      addLog("VOICE TEST", "Playing natural conversational English voice (SHA-256 cached -> 0 repeat cost)...");
+      const r = await fetch("/apis/test-voice?lang=en", { method: "POST" });
+      const d = await r.json();
+      if (d.quota) {
+        const q = d.quota;
+        const note = q.note ? ` · ${q.note}` : "";
+        if (q.credits_remaining !== undefined && q.credits_remaining !== null) {
+          addLog("VOICE ENGINE", `Active: ${q.active_engine} · ElevenLabs credits: ${q.credits_remaining.toLocaleString()} / ${q.credits_limit.toLocaleString()} · Cached clips: ${q.cached_clips}${note}`);
+        }
+      }
+      refreshMacContext();
+    }
+
+    async function testCogneeGraph() {
+      const q = window.prompt("Query Knowledge Graph (SearchType.GRAPH_COMPLETION):", "Which Git commit caused the Update Address spinner freeze and accessibility bug?");
+      if (!q) return;
+      addLog("GRAPH QUERY", q);
+      const r = await fetch("/memory/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: q })
+      });
+      const d = await r.json();
+      addLog(`GRAPH (${d.backend})`, (d.results || []).join(" | ").slice(0, 420));
+    }
+
+    async function replyConfirm(approved) {
+      document.getElementById("confirm-banner").classList.remove("visible");
+      await fetch(`/confirm/${activeConfirmId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approved })
+      });
+    }
+
+    async function resetStage() {
+      await fetch("/demo/reset", { method: "POST" });
+      addLog("RESET", "Stage, Order #1042, tickets, and incidents restored to initial state.");
+    }
+
+    async function emergencyStop() {
+      await fetch("/stop", { method: "POST" });
+      addLog("STOP", "All active sessions stopped.");
+    }
+
+    function setChipState(state) {
+      const el = document.getElementById("live-state");
+      el.textContent = (state || "idle").toUpperCase();
+      el.className = "state-chip " + (state === "incident" ? "incident" : state === "confirm" ? "confirm" : state === "success" ? "success" : "");
+    }
+
+    function connectWs() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      const ws = new WebSocket(`${proto}://${location.host}/ws`);
+      ws.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.type === "state") {
+          setChipState(msg.state);
+        } else if (msg.type === "caption") {
+          addLog("RIRA", `${msg.original}${msg.english && msg.english !== msg.original ? " — " + msg.english : ""}`);
+        } else if (msg.type === "progress") {
+          addLog("STEP", msg.note);
+        } else if (msg.type === "confirm_request") {
+          activeConfirmId = msg.id || "latest";
+          document.getElementById("confirm-msg").textContent = `${msg.text} — ${msg.english || ""}`;
+          document.getElementById("confirm-banner").classList.add("visible");
+        } else if (msg.type === "ticket") {
+          addLog("TICKET", `${msg.id}: ${msg.title} [${msg.status}]`);
+        } else if (msg.type === "incident") {
+          addLog("INCIDENT", `${msg.severity} ${msg.id}: ${msg.title} [${msg.status}]`);
+        } else if (msg.type === "reset") {
+          document.getElementById("confirm-banner").classList.remove("visible");
+          setChipState("idle");
+        }
+      };
+      ws.onclose = () => setTimeout(connectWs, 1500);
+    }
+
+    refreshMacContext();
+    loadMcpTools();
+    connectWs();
+  </script>
+</body>
+</html>

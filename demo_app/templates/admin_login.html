@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>NorthStar Legacy Order Admin v2.4 (2009) — Sign In</title>
+  <style>
+    body {
+      background-color: #d4d0c8;
+      font-family: "Times New Roman", Times, serif;
+      color: #000000;
+      margin: 40px;
+    }
+    .win-box {
+      width: 440px;
+      margin: 60px auto;
+      background: #ece9d8;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      padding: 0;
+    }
+    .title-bar {
+      background: #0a246a;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 6px 10px;
+      font-size: 15px;
+    }
+    .content {
+      padding: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 8px 4px; font-size: 16px; }
+    input[type="text"], input[type="password"] {
+      width: 96%;
+      padding: 6px;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      border: 2px inset #ffffff;
+    }
+    input[type="submit"] {
+      margin-top: 12px;
+      padding: 8px 24px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16px;
+      font-weight: bold;
+      background: #d4d0c8;
+      border: 2px outset #ffffff;
+      cursor: pointer;
+    }
+    .err {
+      color: #990000;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="win-box">
+    <div class="title-bar">NorthStar Intranet Backoffice (Build 2009.04) — Staff Login</div>
+    <div class="content">
+      {% if error %}
+      <div class="err">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="/admin2009/login">
+        <table>
+          <tr>
+            <td><label for="username">Operator ID:</label></td>
+            <td><input type="text" id="username" name="username" required /></td>
+          </tr>
+          <tr>
+            <td><label for="password">Password:</label></td>
+            <td><input type="password" id="password" name="password" required /></td>
+          </tr>
+        </table>
+        <div style="text-align: right;">
+          <input type="submit" value="Log In to Backoffice" />
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

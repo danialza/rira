@@ -1,0 +1,23 @@
+.env
+.cognee_system/
+.cognee_data/
+.data_storage/
+.memsearch/
+.claude/
+.venv/
+node_modules/
+avatar/dist/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-journal
+*.db
+recordings/
+/tmp/
+.DS_Store
+
+# RiRA runtime data
+orchestrator/tools/tts_cache/
+orchestrator/tools/activity_log.json
+orchestrator/tools/simple_memory_store.json
+demo_company_repo/.git/

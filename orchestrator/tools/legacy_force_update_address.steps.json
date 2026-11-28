@@ -1,0 +1,29 @@
+{
+  "tool_name": "legacy_force_update_address",
+  "panel_url": "/admin2009",
+  "discovered_by": "h/web-surfer-pro",
+  "params": [
+    "order_id",
+    "address"
+  ],
+  "steps": [
+    {
+      "action": "open",
+      "target": "/admin2009/orders"
+    },
+    {
+      "action": "click",
+      "target": "Edit Order #{order_id}",
+      "value_param": "order_id"
+    },
+    {
+      "action": "type",
+      "target": "Delivery Address",
+      "value_param": "address"
+    },
+    {
+      "action": "click",
+      "target": "Save Changes"
+    }
+  ]
+}

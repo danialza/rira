@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order #{{ order.order_id }} · NorthStar Store UK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --md-surface: #ffffff;
+      --md-surface-bg: #f8f9fa;
+      --md-surface-container: #f1f3f4;
+      --md-primary: #1a73e8;
+      --md-primary-hover: #1557b0;
+      --md-primary-tonal: #e8f0fe;
+      --md-on-surface: #202124;
+      --md-on-surface-variant: #5f6368;
+      --md-outline: #dadce0;
+      --md-green: #137333;
+      --md-green-bg: #e6f4ea;
+      --md-green-border: #34a853;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--md-surface-bg);
+      color: var(--md-on-surface);
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Google Store Sticky Header */
+    .store-nav {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--md-outline);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-left { display: flex; align-items: center; gap: 28px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .g-dots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px;
+      width: 17px;
+      height: 17px;
+    }
+    .g-dots span { border-radius: 50%; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: var(--md-on-surface-variant); }
+    .nav-links a:hover { color: var(--md-on-surface); }
+    .account-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--md-surface-container);
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .avatar-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--md-primary);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .breadcrumbs {
+      font-size: 13px;
+      color: var(--md-on-surface-variant);
+      margin-bottom: 18px;
+      display: flex;
+      gap: 8px;
+    }
+    .breadcrumbs a:hover { color: var(--md-primary); text-decoration: underline; }
+
+    /* Top Order Header + Fulfilment Stepper */
+    .hero-card {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-radius: 24px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+    .order-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .sub-meta {
+      font-size: 14px;
+      color: var(--md-on-surface-variant);
+    }
+    .status-badge {
+      background: var(--md-primary-tonal);
+      color: var(--md-primary);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--md-surface-container);
+    }
+    .step { position: relative; }
+    .step-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #e8eaed;
+      margin-bottom: 10px;
+    }
+    .step.done .step-bar { background: #34a853; }
+    .step.active .step-bar { background: var(--md-primary); }
+    .step-title { font-size: 13px; font-weight: 600; }
+    .step-time { font-size: 12px; color: var(--md-on-surface-variant); margin-top: 2px; }
+
+    /* Main 2-Column E-Commerce Layout */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .m3-card {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    .m3-card h2 {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .card-subtitle {
+      font-size: 13.5px;
+      color: var(--md-on-surface-variant);
+      margin: 0 0 18px 0;
+    }
+
+    /* Live Confirmed Address Tonal Box */
+    .current-address-box {
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface-bg);
+      margin-bottom: 22px;
+      transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .current-address-box.updated-highlight {
+      background: var(--md-green-bg);
+      border-color: var(--md-green-border);
+      box-shadow: 0 0 0 4px rgba(52, 168, 83, 0.14);
+    }
+    .current-address-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--md-on-surface-variant);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .live-pill {
+      display: none;
+      background: var(--md-green);
+      color: #ffffff;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .current-address-box.updated-highlight .live-pill {
+      display: inline-block;
+    }
+    .current-address-value {
+      margin-top: 8px;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--md-on-surface);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--md-on-surface);
+      margin-bottom: 8px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--md-on-surface);
+      background: var(--md-surface);
+      border: 1.5px solid #80868b;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input[type="text"]:focus {
+      border-color: var(--md-primary);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.16);
+    }
+
+    /* INTENTIONAL ACCESSIBILITY & UI BUG FOR HACKATHON DEMO:
+       Styled <div> instead of semantic <button>, no role="button", and infinite spinner on click */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--md-primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      min-width: 184px;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover {
+      background: var(--md-primary-hover);
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+    }
+    .btn.loading {
+      background: #5f6368;
+      cursor: wait;
+      box-shadow: none;
+    }
+    .spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.32);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    .btn.loading .spinner {
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Shipment Items List */
+    .product-item {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 1px solid var(--md-surface-container);
+    }
+    .product-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: var(--md-surface-bg);
+      border: 1px solid var(--md-outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .product-info { flex: 1; }
+    .product-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .product-sku { font-size: 12.5px; color: var(--md-on-surface-variant); }
+
+    /* Sidebar Invoice Summary */
+    .invoice-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      font-size: 14px;
+      color: var(--md-on-surface-variant);
+    }
+    .invoice-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 14px;
+      margin-top: 10px;
+      border-top: 1px solid var(--md-outline);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--md-on-surface);
+    }
+    .pay-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--md-surface-bg);
+      border: 1px solid var(--md-outline);
+      font-size: 13px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <nav class="store-nav">
+    <div class="nav-left">
+      <a href="/shop" class="brand">
+        <span class="g-dots">
+          <span style="background:#4285F4;"></span>
+          <span style="background:#EA4335;"></span>
+          <span style="background:#FBBC04;"></span>
+          <span style="background:#34A853;"></span>
+        </span>
+        <span>NorthStar Store</span>
+      </a>
+      <div class="nav-links">
+        <a href="/shop">Store</a>
+        <a href="/shop#products">Lighting</a>
+        <a href="/shop#products">Workspace</a>
+        <a href="/shop/orders/{{ order.order_id }}" style="color:var(--md-primary); font-weight:600;">Orders</a>
+      </div>
+    </div>
+    <div class="account-pill">
+      <span class="avatar-circle">{{ order.customer_name[:2].upper() }}</span>
+      <span>{{ order.customer_name }}</span>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <div class="breadcrumbs">
+      <a href="/shop">NorthStar Store</a>
+      <span>›</span>
+      <a href="/shop">Your Orders</a>
+      <span>›</span>
+      <span style="color:var(--md-on-surface); font-weight:600;">Order #{{ order.order_id }}</span>
+    </div>
+
+    <section class="hero-card">
+      <div class="order-head-row">
+        <div>
+          <h1>Order #{{ order.order_id }}</h1>
+          <div class="sub-meta">
+            Placed by <strong>{{ order.customer_name }}</strong> · Dispatched via DPD Next-Day UK Courier · Warehouse: East London Hub
+          </div>
+        </div>
+        <span class="status-badge" id="order-status-badge">{{ order.status }}</span>
+      </div>
+
+      <div class="stepper">
+        <div class="step done">
+          <div class="step-bar"></div>
+          <div class="step-title">Order Placed</div>
+          <div class="step-time">Confirmed · 09:12 GMT</div>
+        </div>
+        <div class="step done">
+          <div class="step-bar"></div>
+          <div class="step-title">Payment Verified</div>
+          <div class="step-time">Visa •••• 4821</div>
+        </div>
+        <div class="step active">
+          <div class="step-bar"></div>
+          <div class="step-title">{{ order.status }}</div>
+          <div class="step-time">Address editable before label print</div>
+        </div>
+        <div class="step">
+          <div class="step-bar"></div>
+          <div class="step-title">Courier Delivery</div>
+          <div class="step-time">Est. Tomorrow by 14:00</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <div>
+        <!-- Shipping Address Management Card -->
+        <section class="m3-card">
+          <h2>Shipping & Delivery Address</h2>
+          <p class="card-subtitle">Your parcel has not been handed to DPD yet. You can update the London delivery address below.</p>
+
+          <div id="saved-address-box" class="current-address-box {% if order.updated_via == 'admin2009' %}updated-highlight{% endif %}">
+            <div class="current-address-label">
+              <span>Confirmed Dispatch Address</span>
+              <span class="live-pill" id="updated-pill">✓ Updated by Operations</span>
+            </div>
+            <div class="current-address-value" id="confirmed-address-text">{{ order.delivery_address }}</div>
+          </div>
+
+          <label for="delivery-address">New Delivery Address</label>
+          <input
+            type="text"
+            id="delivery-address"
+            name="address"
+            value="{{ order.delivery_address }}"
+            autocomplete="off"
+          />
+
+          <!-- BUG #2 (Accessibility): Plain <div> with no role="button", no tabindex, no aria-label -->
+          <div class="btn" id="update-address-btn" onclick="handleBrokenUpdateAddress()">
+            <span class="spinner" id="btn-spinner"></span>
+            <span id="btn-text">Update Address</span>
+          </div>
+        </section>
+
+        <!-- Shipment Hardware Line Items -->
+        <section class="m3-card">
+          <h2>Items in Shipment</h2>
+          <p class="card-subtitle">2-Year NorthStar UK Hardware Warranty included.</p>
+
+          <div class="product-item">
+            <div class="product-thumb">
+              <svg viewBox="0 0 64 64" width="46" height="46">
+                <line x1="18" y1="52" x2="46" y2="52" stroke="#202124" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M32 52 L32 20 L48 14" fill="none" stroke="#202124" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="48" cy="15" rx="9" ry="3.2" fill="#1a73e8"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <div class="product-title">{{ order.items_summary }}</div>
+              <div class="product-sku">SKU: NS-LDN-{{ order.order_id }} · Finish: Matte Obsidian / Brushed Alloy · Qty: 1</div>
+            </div>
+            <strong style="font-size:15.5px;">{{ order.total_gbp }}</strong>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Order & VAT Summary -->
+      <aside>
+        <section class="m3-card">
+          <h2>Order Summary</h2>
+          <p class="card-subtitle">UK VAT Receipt #INV-2026-{{ order.order_id }}</p>
+
+          <div class="invoice-row">
+            <span>Items Subtotal (excl. VAT)</span>
+            <span>Included</span>
+          </div>
+          <div class="invoice-row">
+            <span>DPD Express London Courier</span>
+            <span style="color:var(--md-green); font-weight:600;">Free</span>
+          </div>
+          <div class="invoice-row">
+            <span>UK VAT (20%)</span>
+            <span>Included</span>
+          </div>
+          <div class="invoice-total">
+            <span>Total Paid</span>
+            <span>{{ order.total_gbp }}</span>
+          </div>
+
+          <div class="pay-chip">
+            <span style="color:var(--md-primary); font-weight:700;">VISA</span>
+            <span>Ending in •••• 4821 · Paid</span>
+          </div>
+        </section>
+
+        <section class="m3-card" style="background:var(--md-primary-tonal); border-color:transparent;">
+          <h2 style="font-size:15.5px; color:#174ea6;">Hands-Free & Voice Support</h2>
+          <p style="margin:6px 0 0 0; font-size:13px; color:#1967d2; line-height:1.5;">
+            Need help updating your delivery details? Ask your RiRA companion in any language to manage this order for you.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    let initialVersion = {{ order.updated_version }};
+
+    async function handleBrokenUpdateAddress() {
+      const btn = document.getElementById("update-address-btn");
+      const text = document.getElementById("btn-text");
+      btn.classList.add("loading");
+      btn.setAttribute("data-frozen-spinner", "true");
+      text.textContent = "Saving...";
+      // BUG #1 (Infinite Spinner Freeze): Awaits an unresolved Promise forever (200 OK never fires)
+      await new Promise(() => {});
+    }
+
+    // Poll every 2.5s so when Milo fixes the address via /admin2009 MCP tool,
+    // this page updates live with a green highlight without touching the mouse!
+    setInterval(async () => {
+      try {
+        const res = await fetch("/shop/internal/poll/{{ order.order_id }}", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const box = document.getElementById("saved-address-box");
+        const addrEl = document.getElementById("confirmed-address-text");
+        const inputEl = document.getElementById("delivery-address");
+        const btn = document.getElementById("update-address-btn");
+        const btnText = document.getElementById("btn-text");
+
+        if (data.updated_version !== initialVersion) {
+          initialVersion = data.updated_version;
+          addrEl.textContent = data.delivery_address;
+          inputEl.value = data.delivery_address;
+          btn.classList.remove("loading");
+          btn.removeAttribute("data-frozen-spinner");
+          btnText.textContent = "Update Address";
+
+          if (data.updated_via === "admin2009") {
+            box.classList.add("updated-highlight");
+          } else {
+            box.classList.remove("updated-highlight");
+          }
+        }
+      } catch (_err) {
+        // ignore transient network errors
+      }
+    }, 2500);
+  </script>
+</body>
+</html>

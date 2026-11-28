@@ -1,0 +1,538 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Google Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+
+#root-stack {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 38px top & 56px side/bottom breathing room so shadows, sparkles, bounce, and tilt NEVER clip! */
+  padding: 38px 56px 64px;
+  gap: 12px;
+  overflow: visible;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------------- Larger Minimal Artistic Obsidian Capsule ---------------- */
+#milo-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 66px;
+  padding: 9px 24px 9px 10px;
+  border-radius: 9999px;
+  /* Rich opaque-obsidian studio surface (avoids Chromium transparent backdrop-filter layer clipping) */
+  background: linear-gradient(180deg, rgba(25, 27, 35, 0.97) 0%, rgba(13, 14, 19, 0.985) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.05),
+    0 2px 6px rgba(0, 0, 0, 0.22),
+    0 10px 24px rgba(0, 0, 0, 0.34),
+    0 18px 38px -4px rgba(8, 10, 18, 0.28);
+  color: #E3E3E3;
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition:
+    border-color 0.35s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.35s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#milo-pill:hover {
+  border-color: rgba(168, 199, 250, 0.48);
+  transform: translateY(1.5px) scale(1.015);
+}
+
+/* Playful Whole-Capsule Micro-Animations */
+#milo-pill.anim-bounce {
+  animation: happyBounce 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#milo-pill.anim-sway {
+  animation: musicalSway 1.6s ease-in-out;
+}
+#milo-pill.anim-tilt {
+  transform: rotate(-3.5deg) scale(1.02);
+}
+
+@keyframes happyBounce {
+  0% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(-6px) scale(1.045, 0.97); }
+  56% { transform: translateY(2px) scale(0.985, 1.02); }
+  80% { transform: translateY(-2.5px) scale(1.015); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes musicalSway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3.2deg) translateY(-2px); }
+  50% { transform: rotate(3.2deg) translateY(-1px); }
+  75% { transform: rotate(-2.4deg) translateY(-2px); }
+}
+
+/* ---------------- Larger Kinetic Luminous Core (48x48) ---------------- */
+.core-shell {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.halo-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #4285F4,
+    #8AB4F8,
+    #9B72CB,
+    #D96570,
+    #4285F4
+  );
+  opacity: 0.78;
+  filter: blur(3.2px);
+  animation: spinHalo 7s linear infinite;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.core-inner {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 28%, #232631 0%, #090A0E 78%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Subtle 3D glass lens highlight */
+.core-inner::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 7px;
+  width: 18px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.eye-pill {
+  fill: #F8FAFC;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.13s cubic-bezier(0.34, 1.4, 0.64, 1),
+    fill 0.28s ease;
+}
+
+.eye-pill.blink {
+  transform: scaleY(0.08) !important;
+}
+
+.cheek-blush {
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.eyes-happy {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.micro-mouth {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* Mood Overlays on Core */
+.mood-happy #eyes-normal { opacity: 0; }
+.mood-happy .eyes-happy { opacity: 1; }
+.mood-happy .cheek-blush { opacity: 0.85; }
+.mood-happy .micro-mouth { opacity: 0.9; }
+.mood-happy .halo-ring {
+  background: conic-gradient(from 0deg, #4285F4, #34A853, #FBBC04, #EA4335, #9B72CB, #4285F4) !important;
+  opacity: 1 !important;
+  animation-duration: 1.4s !important;
+}
+
+.mood-wink #eye-wrap-right { opacity: 0; }
+.mood-wink .eyes-happy { opacity: 1; }
+.mood-wink #happy-arc-left { opacity: 0; }
+.mood-wink .cheek-blush { opacity: 0.65; }
+.mood-wink .micro-mouth { opacity: 0.85; }
+
+.mood-curious .micro-mouth {
+  opacity: 0.72;
+}
+
+.mood-surprised .eye-pill {
+  transform: scale(1.16, 1.22);
+}
+.mood-surprised .micro-mouth {
+  opacity: 0.9;
+  transform: scaleX(0.65) scaleY(1.35);
+}
+
+.mood-cozy .eye-pill {
+  transform: scaleY(0.45);
+}
+
+/* Floating Sparkles */
+.sparkle-layer {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  z-index: 3;
+}
+.spark {
+  position: absolute;
+  font-size: 11px;
+  opacity: 0;
+  color: #FDD663;
+  text-shadow: 0 0 8px rgba(253, 214, 99, 0.8);
+}
+.sp-1 { top: 0px; left: 2px; color: #8AB4F8; }
+.sp-2 { top: -3px; right: 2px; color: #FDD663; }
+.sp-3 { bottom: 2px; right: -2px; color: #FF8BCB; }
+
+.sparkle-burst .sp-1 { animation: floatSpark 0.95s ease-out forwards; }
+.sparkle-burst .sp-2 { animation: floatSpark 1.05s 0.1s ease-out forwards; }
+.sparkle-burst .sp-3 { animation: floatSpark 0.95s 0.18s ease-out forwards; }
+
+@keyframes floatSpark {
+  0% { opacity: 0; transform: translateY(4px) scale(0.4) rotate(0deg); }
+  35% { opacity: 1; transform: translateY(-5px) scale(1.15) rotate(25deg); }
+  100% { opacity: 0; transform: translateY(-14px) scale(0.6) rotate(65deg); }
+}
+
+.glyph-check {
+  opacity: 0;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  transition: opacity 0.2s ease, stroke-dashoffset 0.38s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes spinHalo {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------- Larger Crisp Typography ---------------- */
+.meta-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 138px;
+  gap: 2px;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wordmark {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #F8F9FA;
+}
+
+.dot-sep {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.state-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #A8C7FA;
+  transition: color 0.25s ease;
+}
+
+.sub-hint {
+  font-size: 11.5px;
+  color: #9AA0A6;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ---------------- Larger 5-Bar Silk Harmonic Wave ---------------- */
+.harmonic-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding-left: 4px;
+}
+
+.wbar {
+  width: 3px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(168, 199, 250, 0.58);
+  transition: height 0.07s linear, background 0.3s ease;
+}
+
+/* ---------------- 6 Artistic Material 3 States ---------------- */
+
+/* 1. IDLE */
+.state-idle .halo-ring {
+  background: conic-gradient(from 0deg, #4285F4, #8AB4F8, #9B72CB, #4285F4);
+  opacity: 0.68;
+}
+.state-idle .state-label { color: #A8C7FA; }
+
+/* 2. LISTENING */
+.state-listening {
+  border-color: rgba(129, 201, 149, 0.6) !important;
+}
+.state-listening .halo-ring {
+  background: conic-gradient(from 0deg, #34A853, #81C995, #4285F4, #34A853);
+  opacity: 0.96;
+  animation-duration: 2.2s;
+}
+.state-listening .eye-pill { fill: #CEEAD6; transform: scaleY(1.12); }
+.state-listening .state-label { color: #81C995; }
+.state-listening .wbar { background: #81C995; }
+
+/* 3. WORKING */
+.state-working {
+  border-color: rgba(197, 138, 249, 0.6) !important;
+}
+.state-working .halo-ring {
+  background: conic-gradient(from 0deg, #4285F4, #9B72CB, #D96570, #FBBC04, #4285F4);
+  opacity: 0.98;
+  animation-duration: 1.7s;
+}
+.state-working .eye-pill { fill: #E8D5FF; transform: scaleY(0.78); }
+.state-working .state-label { color: #D7AEFB; }
+.state-working .wbar { background: #C58AF9; }
+
+/* 4. CONFIRM */
+.state-confirm {
+  border-color: rgba(253, 214, 99, 0.76) !important;
+}
+.state-confirm .halo-ring {
+  background: conic-gradient(from 0deg, #FBBC04, #FDD663, #F29900, #FBBC04);
+  opacity: 1;
+  animation-duration: 2.1s;
+}
+.state-confirm .eye-pill { fill: #FDE293; }
+.state-confirm .state-label { color: #FDD663; }
+.state-confirm .wbar { background: #FDD663; }
+
+/* 5. INCIDENT */
+.state-incident {
+  border-color: rgba(242, 139, 130, 0.85) !important;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.18),
+    0 6px 20px rgba(0, 0, 0, 0.32),
+    0 0 26px rgba(234, 67, 53, 0.42) !important;
+}
+.state-incident .halo-ring {
+  background: conic-gradient(from 0deg, #EA4335, #F28B82, #FF6D60, #EA4335);
+  opacity: 1;
+  animation-duration: 1.1s;
+}
+.state-incident .eye-pill { fill: #FAD2CF; transform: scaleY(0.82); }
+.state-incident .state-label { color: #F28B82; }
+.state-incident .wbar { background: #F28B82; }
+
+/* 6. SUCCESS */
+.state-success {
+  border-color: rgba(129, 201, 149, 0.76) !important;
+}
+.state-success .halo-ring {
+  background: conic-gradient(from 0deg, #34A853, #81C995, #CEEAD6, #34A853);
+  opacity: 0.96;
+}
+.state-success #face-rig { opacity: 0; }
+.state-success .glyph-check { opacity: 1; stroke-dashoffset: 0; }
+.state-success .state-label { color: #81C995; }
+.state-success .wbar { background: #81C995; }
+
+/* ---------------- Floating Material 3 Bilingual Caption ---------------- */
+.caption-box {
+  max-width: 480px;
+  background: rgba(18, 19, 25, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 10px 18px;
+  text-align: center;
+  color: #F1F3F4;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+.caption-original {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  font-family: "Vazirmatn", "Google Sans", "SF Pro Text", -apple-system, sans-serif;
+}
+
+.caption-english {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #A8C7FA;
+  line-height: 1.38;
+}
+
+/* ---------------- Material 3 Tonal Confirmation Card ---------------- */
+.confirm-card {
+  width: 420px;
+  background: rgba(24, 21, 16, 0.98);
+  border: 1px solid rgba(253, 214, 99, 0.5);
+  border-radius: 22px;
+  padding: 13px 18px;
+  color: #FEF7E0;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.24),
+    0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+.confirm-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #FDD663;
+  margin-bottom: 6px;
+}
+
+.shield-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FBBC04;
+}
+
+.confirm-text {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  margin-bottom: 11px;
+  white-space: pre-line;
+  font-family: "Vazirmatn", "Google Sans", -apple-system, sans-serif;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.m3-btn-filled, .m3-btn-tonal {
+  border-radius: 9999px;
+  padding: 7px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: "Vazirmatn", "Google Sans", -apple-system, sans-serif;
+  transition: filter 0.15s ease;
+}
+
+.m3-btn-filled {
+  background: #FDD663;
+  color: #1F1A00;
+}
+
+.m3-btn-tonal {
+  background: rgba(255, 255, 255, 0.09);
+  color: #E3E3E3;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.m3-btn-filled:hover, .m3-btn-tonal:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------------- Minimal Event Toast ---------------- */
+.event-toast {
+  max-width: 460px;
+  background: rgba(19, 20, 26, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  padding: 6px 15px 6px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #E3E3E3;
+  font-size: 12px;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.toast-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(168, 199, 250, 0.22);
+  color: #A8C7FA;
+}
+
+.toast-pill.incident {
+  background: rgba(242, 139, 130, 0.24);
+  color: #F28B82;
+}
+
+.toast-pill.solved {
+  background: rgba(129, 201, 149, 0.24);
+  color: #81C995;
+}
+
+.toast-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}

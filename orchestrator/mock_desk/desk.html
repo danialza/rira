@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiRA Operations Center — Tickets & Incidents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --md-bg: #f8fafd;
+      --md-surface: #ffffff;
+      --md-surface-low: #f0f4f9;
+      --md-primary: #0b57d0;
+      --md-primary-container: #d3e3fd;
+      --md-on-surface: #1f1f1f;
+      --md-on-surface-variant: #444746;
+      --md-outline-variant: #e1e3e1;
+      --md-amber-bg: #fef7e0;
+      --md-amber-fg: #b06000;
+      --md-red-bg: #f9dedc;
+      --md-red-fg: #b3261e;
+      --md-green-bg: #ceead6;
+      --md-green-fg: #0d652d;
+      --md-purple-bg: #f3e8fd;
+      --md-purple-fg: #681da8;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+      background: var(--md-bg);
+      color: var(--md-on-surface);
+    }
+    a { color: var(--md-primary); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      height: 64px;
+      padding: 0 32px;
+      background: var(--md-surface);
+      border-bottom: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .g-dots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px;
+      width: 16px;
+      height: 16px;
+    }
+    .g-dots span { border-radius: 50%; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--md-green-bg);
+      color: var(--md-green-fg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--md-green-fg);
+    }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 28px 56px; }
+
+    .honesty-banner {
+      background: var(--md-amber-bg);
+      border: 1px solid #fdd663;
+      color: #5f370e;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .col-card {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .col-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
+    .count-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--md-surface-low);
+      color: var(--md-on-surface-variant);
+    }
+
+    .item {
+      background: var(--md-surface-low);
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+    .item.incident-open {
+      background: #fff8f7;
+      border-color: #f2b8b5;
+      box-shadow: 0 4px 16px rgba(179, 38, 30, 0.08);
+    }
+    .item.solved {
+      background: #f6fbf7;
+      border-color: #a8dab5;
+    }
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .id-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill.open { background: var(--md-amber-bg); color: var(--md-amber-fg); }
+    .pill.sev { background: var(--md-red-bg); color: var(--md-red-fg); }
+    .pill.solved, .pill.resolved { background: var(--md-green-bg); color: var(--md-green-fg); }
+
+    .title { font-weight: 600; font-size: 15px; margin-bottom: 6px; line-height: 1.4; }
+    .sub { color: var(--md-on-surface-variant); font-size: 13.5px; line-height: 1.5; }
+    ul { margin: 8px 0 10px 0; padding-left: 18px; color: var(--md-on-surface-variant); font-size: 13px; line-height: 1.55; }
+    .tag-chip {
+      display: inline-block;
+      margin-top: 6px;
+      margin-right: 6px;
+      background: var(--md-purple-bg);
+      color: var(--md-purple-fg);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      background: var(--md-primary-container);
+      color: #041e49;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="g-dots">
+        <span style="background:#4285F4;"></span>
+        <span style="background:#EA4335;"></span>
+        <span style="background:#FBBC04;"></span>
+        <span style="background:#34A853;"></span>
+      </span>
+      <span>RiRA Triage & Incident Operations</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="/console" style="font-size:13.5px;">← Back to RiRA Studio</a>
+      <span class="sync-pill"><span class="pulse-dot"></span> Live Sync · 2s</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="honesty-banner">
+      <span><strong>Local stand-in for Zendesk / incident.io</strong> — Automatically switches to live Zendesk & incident.io APIs when keys are set in <code>.env</code>.</span>
+      <span style="font-size:12px;">Threshold: 3 matching reports in 30 min → SEV-2</span>
+    </div>
+
+    <div class="grid">
+      <section class="col-card">
+        <div class="col-head">
+          <h2>Customer Bug Reports (MiniDesk)</h2>
+          <span class="count-chip" id="ticket-count">0 tickets</span>
+        </div>
+        <div id="tickets-list"></div>
+      </section>
+
+      <section class="col-card">
+        <div class="col-head">
+          <h2>Engineering Incidents (MiniIncident)</h2>
+          <span class="count-chip" id="incident-count">0 incidents</span>
+        </div>
+        <div id="incidents-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    async function refreshBoard() {
+      try {
+        const res = await fetch("/mock/desk/data", { cache: "no-store" });
+        const data = await res.json();
+        document.getElementById("ticket-count").textContent = `${data.tickets.length} tickets`;
+        document.getElementById("incident-count").textContent = `${data.incidents.length} incidents`;
+
+        document.getElementById("tickets-list").innerHTML = data.tickets.map(t => `
+          <div class="item ${t.status === 'solved' ? 'solved' : ''}">
+            <div class="row-top">
+              <span class="id-badge">${esc(t.id)} · Order #${esc(t.order_id)} · ${esc(t.customer_name)}</span>
+              <span class="pill ${esc(t.status)}">${esc(t.status)}</span>
+            </div>
+            <div class="title">${esc(t.title)}</div>
+            ${t.steps && t.steps.length ? `<ul>${t.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+            ${(t.accessibility_issues || []).map(a => `<span class="tag-chip">♿ ${esc(a)}</span>`).join("")}
+            ${t.share_url ? `<div><a class="replay-btn" href="${esc(t.share_url)}" target="_blank">▶ Open H Cloud Session Replay</a></div>` : ""}
+            ${t.resolution_note ? `<div class="sub" style="margin-top:10px; color:var(--md-green-fg); font-weight:500;">✓ ${esc(t.resolution_note)}</div>` : ""}
+          </div>
+        `).join("") || '<div class="sub">No tickets recorded.</div>';
+
+        document.getElementById("incidents-list").innerHTML = data.incidents.map(inc => `
+          <div class="item ${inc.status === 'open' ? 'incident-open' : 'solved'}">
+            <div class="row-top">
+              <span class="id-badge">${esc(inc.id)} · ${esc(inc.ticket_count)} customers impacted</span>
+              <span class="pill ${inc.status === 'open' ? 'sev' : 'resolved'}">${esc(inc.severity)} · ${esc(inc.status)}</span>
+            </div>
+            <div class="title">${esc(inc.title)}</div>
+            <div class="sub">${esc(inc.summary)}</div>
+            ${inc.commit_hint ? `<span class="tag-chip" style="margin-top:10px;">🔗 Suspect Commit: ${esc(inc.commit_hint)}</span>` : ""}
+            ${inc.share_url ? `<div><a class="replay-btn" href="${esc(inc.share_url)}" target="_blank">▶ View Session Replay</a></div>` : ""}
+            ${inc.resolution_note ? `<div class="sub" style="margin-top:10px; color:var(--md-green-fg); font-weight:500;">✓ ${esc(inc.resolution_note)}</div>` : ""}
+          </div>
+        `).join("") || '<div class="sub">All systems nominal — no active incidents (threshold: 3 matching reports in 30m).</div>';
+      } catch (_e) {}
+    }
+
+    refreshBoard();
+    setInterval(refreshBoard, 2000);
+  </script>
+</body>
+</html>

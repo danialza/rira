@@ -1,0 +1,135 @@
+blob
+mark :1
+data 76
+{
+  "name": "northstar-shop-web",
+  "version": "1.4.2",
+  "private": true
+}
+
+blob
+mark :2
+data 1068
+import React, { useState } from "react";
+
+interface OrderSettingsProps {
+  orderId: string;
+  initialAddress: string;
+}
+
+export const OrderSettings: React.FC<OrderSettingsProps> = ({
+  orderId,
+  initialAddress,
+}) => {
+  const [address, setAddress] = useState(initialAddress);
+  const [saving, setSaving] = useState(false);
+
+  const handleUpdateAddress = async () => {
+    setSaving(true);
+    await fetch(`/api/orders/${orderId}/address`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address }),
+    });
+    setSaving(false);
+  };
+
+  return (
+    <section className="order-settings-card">
+      <h2>Order #{orderId} — Delivery Settings</h2>
+      <label htmlFor="delivery-address">Delivery Address</label>
+      <input
+        id="delivery-address"
+        value={address}
+        onChange={(e) => setAddress(e.target.value)}
+      />
+      <button type="button" onClick={handleUpdateAddress} disabled={saving}>
+        {saving ? "Saving..." : "Update Address"}
+      </button>
+    </section>
+  );
+};
+
+reset refs/heads/main
+commit refs/heads/main
+mark :3
+author Alex Rivera <alex@northstar.example> 1795832171 +0000
+committer Alex Rivera <alex@northstar.example> 1795832171 +0000
+data 42
+Initial order delivery settings component
+M 100644 :1 package.json
+M 100644 :2 src/OrderSettings.tsx
+
+blob
+mark :4
+data 130
+export function trackCheckoutEvent(event: string, meta: Record<string, unknown>) {
+  console.debug("[analytics]", event, meta);
+}
+
+commit refs/heads/main
+mark :5
+author Alex Rivera <alex@northstar.example> 1795832202 +0000
+committer Alex Rivera <alex@northstar.example> 1795832202 +0000
+data 30
+Add checkout analytics helper
+from :3
+M 100644 :4 src/analytics.ts
+
+blob
+mark :6
+data 1383
+import React, { useState } from "react";
+import { trackCheckoutEvent } from "./analytics";
+
+interface OrderSettingsProps {
+  orderId: string;
+  initialAddress: string;
+}
+
+export const OrderSettings: React.FC<OrderSettingsProps> = ({
+  orderId,
+  initialAddress,
+}) => {
+  const [address, setAddress] = useState(initialAddress);
+  const [saving, setSaving] = useState(false);
+
+  const handleUpdateAddress = async () => {
+    setSaving(true);
+    trackCheckoutEvent("address_update_clicked", { orderId });
+    // BUG: optimistic lock awaits an unresolved telemetry ack promise — spinner never finishes!
+    await new Promise(() => {});
+    await fetch(`/api/orders/${orderId}/address`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address }),
+    });
+    setSaving(false);
+  };
+
+  return (
+    <section className="order-settings-card">
+      <h2>Order #{orderId} — Delivery Settings</h2>
+      <label htmlFor="delivery-address">Delivery Address</label>
+      <input
+        id="delivery-address"
+        value={address}
+        onChange={(e) => setAddress(e.target.value)}
+      />
+      {/* BUG: replaced semantic <button> with unlabelled <div> lacking role="button" */}
+      <div className="btn" onClick={handleUpdateAddress}>
+        {saving ? "Updating..." : "Update Address"}
+      </div>
+    </section>
+  );
+};
+
+commit refs/heads/main
+mark :7
+author Alex Rivera <alex@northstar.example> 1795832202 +0000
+committer Alex Rivera <alex@northstar.example> 1795832202 +0000
+data 68
+Refactor OrderSettings button styling and optimistic telemetry gate
+from :5
+M 100644 :6 src/OrderSettings.tsx
+
