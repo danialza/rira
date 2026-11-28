@@ -3,7 +3,7 @@
 Works on BOTH:
 1. Any real website / internal web portal (CRM, router admin, Django admin, Retool, CMS, or active Chrome tab),
    learning its navigation & form controls safely without clicking destructive buttons and saving `tools/<name>.steps.json`.
-2. The 2009 legacy backoffice (`/admin2009`) for the stage story (`run_legacy_discover`).
+2. The 2009 legacy backoffice (`/admin2009`) for the demo story (`run_legacy_discover`).
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def build_panel_auth_urls() -> tuple[str, str, str | None]:
         )
     return (
         f"{cfg.demo_base_url}/admin2009/orders?token={cfg.panel_demo_login_token}",
-        # Safety rule (MILO_PLAN §10): never put a password in an agent prompt. The token link signs in.
+        # Safety rule: never put a password in an agent prompt. The token link signs in.
         "the link above is already signed in via a one-time demo token; never type any password",
         None,
     )

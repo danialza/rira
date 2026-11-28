@@ -351,13 +351,13 @@
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <span class="zero-api-badge" id="api-readiness-pill">✓ Zero-API Test Mode Ready</span>
         <span style="font-size:13px; color:var(--md-on-surface-variant);">
-          Test the entire 3-minute closed loop or browse real websites right now — even before adding API keys:
+          Test the entire closed loop or browse real websites right now — even before adding API keys:
         </span>
       </div>
       <div class="step-pills">
-        <button class="btn btn-tonal" onclick="quickRun('RiRA, please change my delivery address on order 1042')">1 · Act 1 (Customer EN)</button>
+        <button class="btn btn-tonal" onclick="quickRun('RiRA, please change my delivery address on order 1042')">1 · Customer (EN)</button>
         <button class="btn btn-tonal" onclick="quickRun('Yes, go ahead')">2 · Approve (Yes)</button>
-        <button class="btn btn-tonal" onclick="quickRun('RiRA, where are we and what just fired?')">3 · Act 2 (Where are we?)</button>
+        <button class="btn btn-tonal" onclick="quickRun('RiRA, where are we and what just fired?')">3 · Developer (Where are we?)</button>
         <button class="btn btn-tonal" onclick="quickRun('Yes, unblock their orders')">4 · Fix via MCP &amp; Verify</button>
         <button class="btn btn-purple" onclick="runWorkstationFix()">5 · 💻 H Workstation Code Patch</button>
       </div>
@@ -437,10 +437,10 @@
           <div id="mac-ctx">Loading live Mac context...</div>
         </section>
 
-        <!-- Unified Live Hackathon APIs & Credit Guard (H Company + ElevenLabs 10k + Cognee Cloud) -->
+        <!-- Live APIs & Credit Guard (H Company + ElevenLabs + Cognee Cloud) -->
         <section class="m3-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-            <h2 style="margin:0;">⚡ Live Hackathon APIs &amp; Credit Guard</h2>
+            <h2 style="margin:0;">⚡ Live APIs &amp; Credit Guard</h2>
             <button class="btn btn-tonal" style="padding:4px 11px; font-size:11.5px;" onclick="probeLiveApis()">↻ Check Credits</button>
           </div>
           <p class="m3-sub">
@@ -480,7 +480,7 @@
           </div>
 
           <!-- Optional OpenAI Vision/Router Key -->
-          <label>Optional · OpenAI API Key (<code>OPENAI_API_KEY</code> — for live Mac screenshot vision in Act 2)</label>
+          <label>Optional · OpenAI API Key (<code>OPENAI_API_KEY</code> — for live Mac screenshot vision in the developer briefing)</label>
           <input id="inp-openai-key" type="password" style="margin-bottom:12px;" placeholder="sk-... (optional)" />
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -709,7 +709,7 @@
       }
       const topReadyPill = document.getElementById("api-readiness-pill");
       if (topReadyPill && (h.has_hai_key || h.has_elevenlabs_key || ms.mode === "cognee_cloud")) {
-        topReadyPill.textContent = "⚡ Live Hackathon APIs Active";
+        topReadyPill.textContent = "⚡ Live APIs Active";
       }
       const demoUrlInp = document.getElementById("inp-demo-url");
       if (demoUrlInp && !demoUrlInp.value && h.demo_base_url && h.demo_url_is_public) {

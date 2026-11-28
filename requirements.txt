@@ -11,7 +11,7 @@ websockets>=13.0
 # MCP Server
 mcp>=1.2.0   # 1.x (FastMCP) and 2.x (MCPServer) both supported — 2.3.0 verified over stdio
 
-# H Agents SDK — REQUIRED for the hackathon. Code verified against hai-agents 1.7.1 (Python 3.12 venv).
+# H Agents SDK (required). Code verified against hai-agents 1.7.1 (Python 3.12 venv).
 hai-agents>=1.7.1
 
 # Natural Neural Voice & Zero-Key WAV STT Fallback

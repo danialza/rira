@@ -94,7 +94,7 @@ SETTINGS_SCHEMA: list[dict[str, Any]] = [
     {"key": "LIVE_VIEW", "group": "behaviour", "label": "Live view windows", "type": "select",
      "options": [("window", "Show H live view windows"), ("off", "Hide")]},
     {"key": "LIVE_VIEW_SIZE", "group": "behaviour", "label": "Live view size", "type": "select",
-     "options": [("large", "Large — about half the screen each (best on stage)"),
+     "options": [("large", "Large — about half the screen each (easiest to follow)"),
                  ("medium", "Medium — about a third of the screen"), ("small", "Small — 420×300 thumbnail")]},
     {"key": "MEMORY", "group": "behaviour", "label": "Memory", "type": "select",
      "options": [("cognee", "Cognee (Cloud when connected)"), ("simple", "Local JSON memory")]},
@@ -275,8 +275,8 @@ async def voice_preview(body: VoicePreview) -> dict[str, Any]:
     except Exception as exc:
         detail = str(getattr(getattr(exc, "response", None), "text", "") or exc)
         if "detected_unusual_activity" in detail:
-            msg = ("ElevenLabs has disabled Free-tier access on this account (unusual activity: VPN / shared "
-                   "venue Wi-Fi). Activate the hackathon Creator voucher (or any paid plan) on elevenlabs.io — "
+            msg = ("ElevenLabs has disabled Free-tier access on this account (unusual activity: often a VPN or "
+                   "shared Wi-Fi). Upgrade to any paid plan on elevenlabs.io — "
                    "the same API key then works immediately.")
         else:
             msg = f"{type(exc).__name__}: {detail[:200]}"

@@ -1,4 +1,4 @@
-"""Act 1 — Customer flow: Persian voice, memory lookup, single @tool confirm, bug triage -> incident."""
+"""Customer flow: Persian voice, memory lookup, single @tool confirm, bug triage -> incident."""
 
 from __future__ import annotations
 

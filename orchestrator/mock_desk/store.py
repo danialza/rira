@@ -157,7 +157,7 @@ class MockDeskStore:
     def count_recent_tickets_by_tag(self, tag: str, window_min: int = 30) -> int:
         cutoff = time.time() - window_min * 60.0
         with self._conn() as conn:
-            # Include open seeded prior tickets (TKT-101/TKT-102) even if the server sat idle >30m before pitching!
+            # Include open seeded prior tickets (TKT-101/TKT-102) even if the server sat idle >30m before the demo.
             row = conn.execute(
                 """
                 SELECT COUNT(*) AS cnt FROM tickets

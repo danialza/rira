@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated CLI rehearsal of the full 3-minute RiRA closed-loop demo against running servers."""
+"""Automated CLI rehearsal of the full RiRA closed-loop demo against running servers."""
 
 from __future__ import annotations
 
@@ -14,11 +14,11 @@ SHOP = "http://127.0.0.1:8001"
 async def rehearse() -> None:
     t0 = time.perf_counter()
     async with httpx.AsyncClient(timeout=60.0) as http:
-        print("1) [0.0s] Resetting stage state (POST /demo/reset)...")
+        print("1) [0.0s] Resetting demo state (POST /demo/reset)...")
         r = await http.post(f"{ORCH}/demo/reset")
         print("   ->", r.json())
 
-        print("\n2) Act 1 (Customer — Persian): 'ریرا، می‌خوام آدرس تحویل سفارشم رو عوض کنم'")
+        print("\n2) Customer (Persian): 'ریرا، می‌خوام آدرس تحویل سفارشم رو عوض کنم'")
         await http.post(
             f"{ORCH}/text/turn",
             json={"text": "ریرا، می‌خوام آدرس تحویل سفارشم رو عوض کنم"},
@@ -44,7 +44,7 @@ async def rehearse() -> None:
             f"   -> Bug caught! Tickets={len(desk['tickets'])}, Open Incidents={len(desk['incidents'])}, Avatar=RED"
         )
 
-        print("\n3) Act 2 (Developer — English): 'RiRA, where are we and what just fired?'")
+        print("\n3) Developer (English): 'RiRA, where are we and what just fired?'")
         w = await http.post(f"{ORCH}/debug/where-are-we?wait=true")
         print("   -> RiRA:", w.json()["result"]["answer"])
 

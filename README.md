@@ -19,8 +19,6 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-orchestrator-009688?logo=fastapi&logoColor=white)
 ![Electron](https://img.shields.io/badge/Electron-notch%20app-47848F?logo=electron&logoColor=white)
 
-*Built at the Computer Use Agents Hackathon · London · 28 Nov 2026*
-
 </div>
 
 ---
@@ -40,9 +38,9 @@ When a button on a website silently breaks (an endless spinner, a control a scre
 
 ---
 
-## The 3-minute story
+## One bug, both sides
 
-### Act 1 · The customer
+### 1 · The customer
 
 > 🎙 *"Open my order on NorthStar and change the delivery address."*
 
@@ -56,7 +54,7 @@ RiRA tells you it's not your fault, files a bug report with the exact steps, the
 | :---: | :---: |
 | <img src="docs/images/order-frozen.png" alt="Update Address frozen on an endless spinner" /> | <img src="docs/images/desk-incident.png" alt="Tickets and the SEV-2 incident with the suspect commit" /> |
 
-### Act 2 · The developer
+### 2 · The developer
 
 > 🎙 *"RiRA, where are we and what just fired?"*
 
@@ -280,7 +278,7 @@ python scripts/check_apis.py --live
 cd avatar && npm install && npm start
 ```
 
-**First time on stage:**
+**First run:**
 - Press `⌘⇧H` once to sign in to H in the live-view window.
 - Grant **Microphone**, **Screen Recording** and **Accessibility** when macOS asks.
 
@@ -290,15 +288,15 @@ cd avatar && npm install && npm start
 
 | Say | What happens |
 | :--- | :--- |
-| *"Open my order on NorthStar and change the delivery address"* · «سفارشم رو تو سایت نورث‌استار باز کن و آدرس رو عوض کن» | Act 1 in an H cloud browser |
-| *"Yes"* / «بله» | Approves the pending step (or unblocks the orders in Act 2) |
+| *"Open my order on NorthStar and change the delivery address"* · «سفارشم رو تو سایت نورث‌استار باز کن و آدرس رو عوض کن» | The customer flow, in an H cloud browser |
+| *"Yes"* / «بله» | Approves the pending step (or unblocks the stuck orders) |
 | *"RiRA, where are we and what just fired?"* | Developer briefing: screen, memory, commit, repro |
 | *"Show me the order"* · *"Open the admin panel"* · *"Show me the tickets"* | Opens that page on your screen |
 | *"On my Mac, open Calculator and compute 25 plus 17"* | H desktop agent drives your Mac |
 | *"Summarize the top story on Hacker News"* | Any website, in an H cloud browser |
 | *"What's this error on my screen?"* | Screenshot + context → answer |
 | *"Stop"* · double-Esc · `⌘⇧.` | Stops everything |
-| *"Reset"* · `⌘⇧R` | Resets the stage |
+| *"Reset"* · `⌘⇧R` | Resets the demo |
 
 **Shortcuts:**
 
@@ -310,19 +308,19 @@ cd avatar && npm install && npm start
 
 ---
 
-## Rehearse without spending credits
+## Run it without spending credits
 
 In **Settings → Behaviour**:
 - set **Web agent runner** to **Replay**
 - set **Incidents** to **Local only**
 
-The whole 3-minute loop then runs locally in about 10 seconds, with no H credits and no Slack posts:
+The whole customer → developer loop then runs locally in about 10 seconds, with no H credits and no Slack posts:
 
 ```bash
 python scripts/rehearse_cli.py
 ```
 
-Previews for the stage:
+Visual previews:
 
 ```bash
 curl -X POST "http://127.0.0.1:8000/debug/live-view-preview?seconds=8"   # live-view window layout

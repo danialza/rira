@@ -50,7 +50,7 @@ function avatarPosition(): { x: number; y: number } {
   };
 }
 
-// Plugging in the venue projector / changing resolution used to leave the capsule off-centre
+// Plugging in an external display / changing resolution used to leave the capsule off-centre
 // (its position was computed once at launch). Re-centre it under the notch on every display change.
 function repositionForDisplays(): void {
   if (avatarWin && !avatarWin.isDestroyed()) {
@@ -125,7 +125,7 @@ function startGlobalCursorTracking(): void {
 
 // Live view size (Settings → Behaviour → "Live view size"): small = the old 420×300 thumbnail,
 // medium ≈ 36% / large ≈ 46% of the screen width each, so the left (repro / customer) and right
-// (MCP admin panel) H windows sit side by side, below the notch capsule, readable from the stage.
+// (MCP admin panel) H windows sit side by side, below the notch capsule, readable at a glance.
 let liveViewSize = "large";
 
 async function refreshClientPrefs(): Promise<void> {
@@ -303,7 +303,7 @@ function createTray(): void {
       { label: "Show tickets & incident desk", click: () => void openDemoLink("desk") },
       { type: "separator" },
       { label: "Stop everything   ⌘⇧.", click: () => emergencyStop() },
-      { label: "Reset stage   ⌘⇧R", click: () => stageReset() },
+      { label: "Reset demo   ⌘⇧R", click: () => stageReset() },
       { label: "Open RiRA Studio (web console)", click: () => void shell.openExternal(`${ORCH_URL}/console`) },
       { type: "separator" },
       { label: "Quit RiRA", click: () => app.quit() },
@@ -581,7 +581,7 @@ app.whenReady().then(async () => {
   // Cmd+Shift+, : open the RiRA app window on Settings (also in the ✦ RiRA menu-bar menu)
   globalShortcut.register("CommandOrControl+Shift+,", () => openAppWindow("settings"));
 
-  // Option+Space: Toggle Push-To-Talk (with audio chime for blindfolded stage demo!)
+  // Option+Space: Toggle Push-To-Talk (with an audio chime)
   globalShortcut.register("Alt+Space", () => {
     avatarWin?.webContents.send("ptt-toggle");
   });
@@ -591,7 +591,7 @@ app.whenReady().then(async () => {
   // Cmd+Shift+. is an always-on backup stop shortcut.
   globalShortcut.register("CommandOrControl+Shift+.", emergencyStop);
 
-  // Cmd+Shift+R: 0.5-second full stage reset before going live!
+  // Cmd+Shift+R: full demo reset in about half a second.
   globalShortcut.register("CommandOrControl+Shift+R", stageReset);
 
   // Cmd+Shift+H: Morning helper to log into platform.hcompany.ai inside persist:h partition!

@@ -1,9 +1,9 @@
 """4-Tier Natural Voice Adapter (English-First Conversational + Persian Bilingual):
 
-TTS Cascade (all MP3 outputs SHA-256 disk-cached -> 0 repeat credits & <2ms stage playback!):
+TTS Cascade (all MP3 outputs SHA-256 disk-cached -> 0 repeat credits & <2ms repeat playback):
 1. ElevenLabs Conversational (`Jessica` warm conversational voice + `eleven_v3_conversational` at 0.5x credit cost for EN, `eleven_v3` for FA, natural `voice_settings`)
 2. OpenAI `gpt-4o-mini-tts` (`nova` conversational voice)
-3. `edge-tts` Studio Neural Conversational (`en-US-AvaMultilingualNeural` / `fa-IR-DilaraNeural` — $0.00 FREE, immune to shared hackathon Wi-Fi / VPN Free-tier blocks!)
+3. `edge-tts` Studio Neural Conversational (`en-US-AvaMultilingualNeural` / `fa-IR-DilaraNeural` — $0.00 FREE, unaffected by ElevenLabs Free-tier VPN blocks)
 4. macOS `say` (`Flo` / `Daniel` WAV fallback for airplane-mode offline)
 
 STT Cascade (accepts 16kHz WAV from Notch Avatar):
@@ -59,8 +59,8 @@ class VoiceAdapter:
             # round-trip before each line. Skip ElevenLabs for 30 min (Settings "Test voice" re-checks).
             self._eleven_blocked_until = time.monotonic() + 1800.0
             self._eleven_block_reason = (
-                "ElevenLabs Free Tier IP guard active (VPN or shared hackathon venue Wi-Fi). "
-                "Turn off VPN or redeem the 1-month Hackathon Creator voucher — using free Neural Ava voice ($0) seamlessly!"
+                "ElevenLabs Free Tier IP guard active (often a VPN or shared Wi-Fi). "
+                "Turn off the VPN or upgrade to a paid ElevenLabs plan — using the free neural voice meanwhile."
             )
 
     async def check_elevenlabs_quota(self, api_key_override: str | None = None) -> dict[str, Any]:
@@ -149,7 +149,7 @@ class VoiceAdapter:
                 logger.warning("Free WAV STT fallback failed: %s", exc)
 
         raise RuntimeError(
-            "Speech recognition unavailable (if on VPN/venue Wi-Fi with ElevenLabs Free tier, turn off VPN or redeem the Creator coupon)."
+            "Speech recognition unavailable (if on a VPN or shared Wi-Fi with the ElevenLabs Free tier, turn off the VPN or upgrade to a paid plan)."
         )
 
     async def _stt_free_wav(self, wav_bytes: bytes, lang: str) -> str:
@@ -317,7 +317,7 @@ class VoiceAdapter:
                 )
             resp.raise_for_status()
             mp3_bytes = resp.content
-            # A success means the account is usable again (e.g. Creator voucher applied): lift any block.
+            # A success means the account is usable again (e.g. a paid plan was activated): lift any block.
             self._eleven_blocked_until = 0.0
             self._eleven_block_reason = ""
             if len(mp3_bytes) > 256:

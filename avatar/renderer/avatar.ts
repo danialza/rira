@@ -317,7 +317,7 @@
   // Right-click on Milo capsule plays a cheerful trick on demand!
   // Right-click: open the RiRA app window (Activity + Settings). The menu-bar item can be hidden
   // behind the notch when the menu bar is full, so the capsule is the reliable way in.
-  // Shift+right-click keeps the playful tricks for the judges.
+  // Shift+right-click keeps the playful tricks.
   pill.addEventListener("contextmenu", (e) => {
     e.preventDefault();
     if (e.shiftKey) {
@@ -568,7 +568,7 @@
     const chunkMs = (chunk.length / sampleRate) * 1000;
 
     if (elapsed < 350) {
-      // Noise floor (fan, venue hum). Speech must be clearly louder than this.
+      // Noise floor (fan, room hum). Speech must be clearly louder than this.
       vad.noiseSum += rms;
       vad.noiseFrames += 1;
       vad.threshold = Math.max(0.012, (vad.noiseSum / vad.noiseFrames) * 3.0);

@@ -335,7 +335,7 @@ class MemoryAdapter:
         return {"backend": "simple", "ingested": len(texts)}
 
     async def search(self, query: str, timeout_s: float | None = None) -> dict[str, Any]:
-        """Search Cognee Cloud -> Local Cognee Graph -> SimpleMemory (`timeout_s` caps stage latency)."""
+        """Search Cognee Cloud -> Local Cognee Graph -> SimpleMemory (`timeout_s` caps latency)."""
         cfg = load_settings()
         simple_hits = await self.simple.search(query)
 
@@ -383,7 +383,7 @@ class MemoryAdapter:
                 logger.warning("Cognee Cloud search failed, falling back: %s", exc)
 
         # Tier 2: Local Cognee Graph — only when Cognee Cloud is NOT the configured backend. With Cloud set,
-        # the local graph is empty, so trying it just added another timeout before Act 1 could start.
+        # the local graph is empty, so trying it just added another timeout before the customer flow could start.
         if cfg.memory == "cognee" and (cfg.llm_api_key or cfg.openai_api_key) and not (cloud_url and cloud_key):
             try:
                 cognee = await asyncio.to_thread(self._get_cognee, cfg)

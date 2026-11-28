@@ -51,7 +51,7 @@ Explore this web interface to learn how an operator performs this workflow: "{ca
 CRITICAL: DO NOT click final Save, Delete, or Submit buttons — only inspect the navigation path, form labels, and controls.
 Return the exact ordered steps and dynamic parameter names so RiRA can expose this workflow as a reusable MCP tool."""
 
-# -------------------- Hackathon Stage Story Prompts (MILO_PLAN.md Section 7) --------------------
+# -------------------- Demo story prompts (customer + developer flows) --------------------
 
 CUSTOMER_TASK_TEMPLATE = """You are helping a customer on {demo_base_url}/shop/orders/{order_id}.
 Goal: change the delivery address to: "{address}".

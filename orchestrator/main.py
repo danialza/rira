@@ -1,4 +1,4 @@
-"""RiRA Orchestrator FastAPI server — Universal real-web & macOS companion + 3-minute hackathon closed loop."""
+"""RiRA Orchestrator FastAPI server — Universal real-web & macOS companion + customer → developer closed loop."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ logger = logging.getLogger("rira.main")
 
 app = FastAPI(title="RiRA Universal Orchestrator", version="2.1.0")
 
-# Only this Mac may drive RiRA. Before, CORS "*" let ANY website open in the presenter's browser call
+# Only this Mac may drive RiRA. Before, CORS "*" let ANY website open in your browser call
 # /text/turn (run H sessions on your account), read /mac/context (active tab URL, git log), rewrite keys via
 # /apis/configure, or approve a pending confirm over /ws. Allowed callers: no Origin (Electron renderer
 # fetch, curl, MCP stdio bridge), `file://` (Electron WebSocket), and pages served from localhost.
@@ -80,7 +80,7 @@ async def _reject_foreign_origins(request: Request, call_next):
 
 @app.on_event("startup")
 async def _prewarm_optional_backends() -> None:
-    # `import cognee` blocks ~2s; do it in a thread now instead of inside Act 1's first memory lookup.
+    # `import cognee` blocks ~2s; do it in a thread now instead of inside the customer flow's first memory lookup.
     if memory_adapter.status().get("mode") in ("cognee_cloud", "cognee_local"):
         asyncio.get_running_loop().run_in_executor(None, prewarm_cognee_import_blocking)
 
@@ -272,7 +272,7 @@ _DEMO_PAGE_SPEECH = {
 
 
 async def show_demo_page(page: str, lang: str = "en") -> dict[str, Any]:
-    """Open a demo page in the presenter's default browser (local URLs: always fast, no tunnel, no agent)."""
+    """Open a demo page in the default browser (local URLs: always fast, no tunnel, no agent)."""
     cfg = load_settings()
     local = demo_local_url()
     orch = f"http://{cfg.orchestrator_host}:{cfg.orchestrator_port}"
@@ -591,7 +591,7 @@ async def voice_turn(
     if not audio_bytes:
         raise HTTPException(status_code=400, detail="Empty audio upload")
 
-    # No hint -> STT auto-detects (Persian customer in Act 1, English developer in Act 2).
+    # No hint -> STT auto-detects (Persian customer, English developer).
     effective_hint = lang_hint if lang_hint in ("en", "fa") else None
 
     try:

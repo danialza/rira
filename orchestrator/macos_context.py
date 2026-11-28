@@ -125,7 +125,7 @@ def capture_macos_screen_sync(dest: Path = LIVE_SCREENSHOT_PATH, max_px: int = 1
     """Full-screen capture, downscaled to a ~200-400 KB JPEG.
 
     A raw Retina PNG is 5-10 MB; base64-uploading that to the vision LLM costs several seconds on
-    stage Wi-Fi. `sips` (built into macOS) resizes + converts in ~0.2s. Falls back to the raw PNG.
+    slow Wi-Fi. `sips` (built into macOS) resizes + converts in ~0.2s. Falls back to the raw PNG.
     """
     try:
         r = subprocess.run(

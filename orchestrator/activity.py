@@ -25,14 +25,14 @@ _INTENT_LABELS = {
     "mac_task": "On your Mac (H holo-desktop)",
     "screen_assist": "Screen question",
     "where_are_we": "Where are we?",
-    "customer_update_address": "Act 1 · Update address",
-    "unblock_orders": "Act 2 · Unblock via MCP",
+    "customer_update_address": "Customer · Update address",
+    "unblock_orders": "Developer · Unblock via MCP",
     "learn_mcp_tool": "Learn MCP tool",
     "run_mcp_tool": "Run MCP tool",
     "steer_session": "Redirect running session",
     "confirm_yes": "Confirm · Yes",
     "confirm_no": "Confirm · No",
-    "reset_demo": "Reset stage",
+    "reset_demo": "Reset demo",
     "stop_all": "Stop",
     "nothing_pending": "Nothing to confirm",
     "show_demo_page": "Show demo page",
@@ -65,6 +65,8 @@ class ActivityLog:
                 for it in self._items:  # anything "running" from a previous process never finished
                     if it.get("status") == "running":
                         it["status"] = "interrupted"
+                    if it.get("intent") in _INTENT_LABELS:  # labels may have been renamed since
+                        it["intent_label"] = _INTENT_LABELS[it["intent"]]
         except Exception as exc:
             logger.warning("activity log unreadable, starting empty: %s", exc)
             self._items = []

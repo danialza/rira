@@ -1,4 +1,4 @@
-"""Replay / Local stand-in runner for offline testing & stage emergency fallback.
+"""Replay / Local stand-in runner for offline testing & emergency fallback.
 
 Important:
 - Exercises the EXACT same confirmation callback (`confirm_callback`), session_started events,

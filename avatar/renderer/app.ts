@@ -179,7 +179,7 @@
     if (st.elevenlabs_blocked) {
       banner.className = "banner warn";
       banner.textContent =
-        "ElevenLabs has disabled Free-tier access on this account (unusual activity — VPN / shared venue Wi-Fi). RiRA uses the free neural voice until you activate the hackathon Creator voucher (or any paid plan) on elevenlabs.io; the same key then works.";
+        "ElevenLabs has disabled Free-tier access on this account (unusual activity — often a VPN or shared Wi-Fi). RiRA uses the free neural voice until you upgrade to any paid plan on elevenlabs.io; the same key then works.";
     } else if (banner.classList.contains("warn")) {
       banner.className = "banner";
     }

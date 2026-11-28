@@ -1,4 +1,4 @@
-"""Act 2 Finale — Unblock stuck customer orders via MCP tool + fast `text` mode VERIFY + close loop."""
+"""Developer flow — Unblock stuck customer orders via MCP tool + fast `text` mode VERIFY + close loop."""
 
 from __future__ import annotations
 

@@ -25,8 +25,8 @@ except ImportError:  # Graceful fallback before venv install
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ENV_PATH = ROOT_DIR / ".env"
 
-# Variables set in the shell before launch (e.g. `AGENT_RUNNER=replay ./scripts/start_all.sh` as the stage
-# emergency fallback) must keep winning over `.env` — also across Cmd+Shift+R hot reloads.
+# Variables set in the shell before launch (e.g. `AGENT_RUNNER=replay ./scripts/start_all.sh` as an offline
+# fallback) must keep winning over `.env` — also across Cmd+Shift+R hot reloads.
 _SHELL_ENV_KEYS: frozenset[str] = frozenset(os.environ)
 # Keys that currently come from `.env` (so a key deleted from `.env` disappears on the next hot reload).
 _FILE_ENV_KEYS: set[str] = set()

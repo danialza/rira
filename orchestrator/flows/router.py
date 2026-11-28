@@ -5,7 +5,7 @@ Routes seamlessly across:
 - Live macOS screen / IDE / terminal assistance (`screen_assist`)
 - Developer incident + Git + Cognee briefing (`where_are_we`)
 - Dynamic Portal -> MCP tool learning & execution (`learn_mcp_tool`, `run_mcp_tool`)
-- Hackathon 3-minute stage flow (`customer_update_address`, `unblock_orders`, `confirm_yes/no`, `reset_demo`)
+- Customer → developer demo flow (`customer_update_address`, `unblock_orders`, `confirm_yes/no`, `reset_demo`)
 """
 
 from __future__ import annotations
@@ -238,7 +238,7 @@ async def route_transcript(transcript: str, explicit_url: str | None = None) -> 
                 "language": lang,
             }
 
-    # 2) Developer Act 2: RiRA asked to unblock OR an incident is actively open and user says "Yes"!
+    # 2) Developer flow: RiRA asked to unblock OR an incident is actively open and user says "Yes"!
     if (hub.awaiting_unblock_approval or incidents_adapter.list_open()) and _matches_affirmative(norm) and not explicit_url and len(norm.split()) <= 4:
         return {
             "intent": "unblock_orders",
@@ -319,7 +319,7 @@ async def route_transcript(transcript: str, explicit_url: str | None = None) -> 
             "language": lang,
         }
 
-    # 6.3) Act 1 with the site named: "Open my order on NorthStar and change the delivery address".
+    # 6.3) Customer flow with the site named: "Open my order on NorthStar and change the delivery address".
     # Must win before the LLM, which would otherwise guess a real northstar.com website.
     if _mentions_demo_shop(norm) and _ORDER_OR_ADDRESS_RE.search(norm) and _CHANGE_RE.search(norm):
         return _customer_address_route(raw, norm, is_fa, lang)
@@ -335,7 +335,7 @@ async def route_transcript(transcript: str, explicit_url: str | None = None) -> 
             "language": lang,
         }
 
-    # 6.5) Exact Act-1 stage phrases skip the LLM round-trip (stage latency); everything else that is
+    # 6.5) Exact customer-flow phrases skip the LLM round-trip (latency); everything else that is
     # not an exact command above is classified by the LLM when a key is configured.
     if not has_external_site and any(k in norm for k in _STAGE_ADDRESS_PHRASES):
         return _customer_address_route(raw, norm, is_fa, lang)
@@ -392,7 +392,7 @@ async def route_transcript(transcript: str, explicit_url: str | None = None) -> 
         }
 
     # 9) NorthStar Demo Shop Order #1042 shortcut ONLY if no external website is mentioned!
-    # Without an LLM key this keyword step is the only way into Act 1, so accept natural phrasings
+    # Without an LLM key this keyword step is the only way into the customer flow, so accept natural phrasings
     # ("I want to change the delivery address on my order", "update my shipping address", ...).
     wants_address_change = bool(
         re.search(r"\b(change|update|edit|fix|correct|modify|new)\b.*\baddress\b", norm)

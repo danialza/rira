@@ -1,5 +1,5 @@
 """Developer & Desktop Screen Intelligence:
-1. `run_where_are_we()`: Stage incident + real macOS screen + Git commits + Cognee graph briefing.
+1. `run_where_are_we()`: Current incident + real macOS screen + Git commits + Cognee graph briefing.
 2. `run_screen_assist(question, language)`: General-purpose live macOS screen, active app/tab, and real local Git repo assistant!
 """
 

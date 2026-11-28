@@ -1,4 +1,4 @@
-"""WebSocket state hub, stage state machine, and guarded H session dispatcher."""
+"""WebSocket state hub, demo state machine, and guarded H session dispatcher."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ class OrchestratorHub:
 
         # Live demo state
         self.current_state: str = "idle"
-        self.current_act: str = "customer"  # "customer" (Act 1, FA) | "developer" (Act 2, EN)
+        self.current_act: str = "customer"  # "customer" (FA) | "developer" (EN)
         self.awaiting_unblock_approval: bool = False
         self.active_order_id: str = settings.default_order_id
         self.pending_target_address: str = (
@@ -184,7 +184,7 @@ class OrchestratorHub:
                 return res
             except asyncio.CancelledError:
                 raise
-            except Exception as exc:  # a runner bug/network error must not crash the whole stage flow
+            except Exception as exc:  # a runner bug/network error must not crash the whole flow
                 logger.exception("Runner %s failed: %s", type(runner).__name__, exc)
                 return RunResult(
                     status="error",
