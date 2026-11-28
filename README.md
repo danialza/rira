@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/capsule.png" alt="The RiRA capsule under the notch" width="560" />
+
 <img src="docs/images/hero.jpg" alt="RiRA, ready on a MacBook" width="100%" />
 
 # RiRA
@@ -33,10 +35,6 @@ When a button on a website silently breaks (an endless spinner, a control a scre
 
 - **For the customer:** say what you want, in your own language. RiRA does it in a cloud browser while your cursor stays free, and asks before anything irreversible.
 - **For the developer:** the moment three customers hit the same wall, RiRA reproduces it, links it to the exact commit, and fixes the stuck orders through a 2009-era admin panel it has turned into an MCP tool. It closes the loop only after an independent check.
-
----
-
-<p align="center"><img src="docs/images/capsule.png" alt="The RiRA capsule under the notch" width="520" /><br/><sub>The capsule sits under the notch: <code>⌥ Space</code> to talk, right-click for Activity &amp; Settings.</sub></p>
 
 ---
 
