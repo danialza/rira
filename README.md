@@ -93,6 +93,68 @@ RiRA tells you it's not your fault, files a bug report with the exact steps, the
 
 </div>
 
+### 🚨 Real incidents: incident.io → Slack
+
+RiRA doesn't just log bugs. When the **third** customer hits the same wall within 30 minutes, it declares a real **SEV-2** in **incident.io**, which announces it in **Slack** with everything an engineer needs. When the fix is verified, RiRA resolves it again, with no human paperwork.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Customer (voice)
+    participant R as RiRA
+    participant H as H cloud browser
+    participant I as incident.io
+    participant S as Slack #incidents
+    participant D as Developer (voice)
+    C->>R: "Open my order on NorthStar and change the address"
+    R->>H: fill form · confirm · click
+    H-->>R: blocked_by_bug (endless spinner)
+    R->>R: ticket #3 for "update-address-freeze" in 30 min
+    R->>I: alert event · status=firing · SEV-2 · suspect commit · session replay
+    I->>S: 🚨 new SEV-2 incident + dedicated channel
+    D->>R: "Where are we?" … "Yes"
+    R->>H: MCP fix on /admin2009 + independent read-only verify
+    R->>I: same deduplication_key · status=resolved
+    I->>S: ✅ resolved
+```
+
+**What RiRA sends** (HTTP alert event, real shape):
+
+```json
+{
+  "deduplication_key": "rira-update-address-freeze-ecc9e3",
+  "status": "firing",
+  "title": "SEV-2: Checkout / Order Update Address button frozen on spinner",
+  "description": "3 customers hit an infinite spinner on Update Address (plus missing role='button' accessibility defect). Latest order: #1042.\nSuspect Commit: 0bab676 (src/OrderSettings.tsx)\nH Cloud Session Replay: https://agp.eu.hcompany.ai/share/…",
+  "source_url": "https://agp.eu.hcompany.ai/share/…",
+  "metadata": {
+    "severity": "SEV-2",
+    "tag": "update-address-freeze",
+    "affected_customers": 3,
+    "suspect_commit": "0bab676 (src/OrderSettings.tsx)"
+  }
+}
+```
+
+After the independent check confirms the fix, RiRA sends the same `deduplication_key` with `"status": "resolved"`. In the live end-to-end run, the incident was declared about **80 s** after the customer spoke and was resolved right after the verified fix. incident.io answered `202 Accepted` both times.
+
+<details>
+<summary><b>Set it up in 3 minutes (works on incident.io's free plan)</b></summary>
+
+1. **incident.io → On-call → Alerts → Sources → New source → HTTP.** Name it `RiRA`. Copy its URL and token into `.env`:
+   ```bash
+   INCIDENTS=auto
+   INCIDENTIO_ALERT_URL=https://api.incident.io/v2/alert_events/http/<source-id>
+   INCIDENTIO_ALERT_TOKEN=<token>
+   ```
+2. **Alert route:** route the `RiRA` source to *Create an incident from all alerts*, set **Send alerts to Slack** to your `#incidents` channel, and don't group alerts.
+3. **Settings → Announcements:** announce triage incidents too, so the first alert shows up in Slack immediately.
+4. Invite the `@incident` bot to the channel.
+
+On Team or Pro plans, `INCIDENTIO_API_KEY` uses the REST API (`POST /v2/incidents`) instead. With no keys at all, RiRA uses its local **MiniDesk / MiniIncident** stand-in at `/mock/desk`, which also mirrors every real ticket and incident.
+
+</details>
+
 ### Safety by design
 
 - **A human approves every irreversible step:** sending, deleting, buying, submitting, or changing settings goes through RiRA's `confirm` tool (an orange card; answer by voice or click).
