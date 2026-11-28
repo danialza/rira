@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/images/capsule.png" alt="The RiRA capsule under the notch" width="560" />
-
 <img src="docs/images/hero.jpg" alt="RiRA, ready on a MacBook" width="100%" />
+<br/>
+<img src="docs/images/capsule-pill.png" alt="The RiRA capsule under the notch" width="440" />
 
 # RiRA
 
