@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/hero.jpg" alt="RiRA, ready on a MacBook" width="100%" />
+<img src="docs/images/hero-cover.jpg" alt="RiRA — your voice agent for the Mac & the web" width="100%" />
 
 # RiRA
 
