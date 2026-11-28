@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/capsule.png" alt="RiRA lives under your Mac's notch" width="560" />
+<img src="docs/images/hero.jpg" alt="RiRA, ready on a MacBook" width="100%" />
 
 # RiRA
 
@@ -33,6 +33,10 @@ When a button on a website silently breaks (an endless spinner, a control a scre
 
 - **For the customer:** say what you want, in your own language. RiRA does it in a cloud browser while your cursor stays free, and asks before anything irreversible.
 - **For the developer:** the moment three customers hit the same wall, RiRA reproduces it, links it to the exact commit, and fixes the stuck orders through a 2009-era admin panel it has turned into an MCP tool. It closes the loop only after an independent check.
+
+---
+
+<p align="center"><img src="docs/images/capsule.png" alt="The RiRA capsule under the notch" width="520" /><br/><sub>The capsule sits under the notch: <code>⌥ Space</code> to talk, right-click for Activity &amp; Settings.</sub></p>
 
 ---
 
@@ -77,7 +81,7 @@ RiRA tells you it's not your fault, files a bug report with the exact steps, the
 | :--- | :--- |
 | 🎙 **Voice in, voice out** | Press `⌥ Space` once and just talk. RiRA hears where your sentence ends and sends it on its own. Speech is auto-detected (English / Persian) with **ElevenLabs Scribe**, and RiRA replies with **ElevenLabs v3** voices you pick in Settings. |
 | 🌐 **Any website, in the cloud** | Web tasks run in **H cloud browsers**, with live-view windows on your screen, so your own cursor and tabs are never touched. |
-| 💻 **Your own Mac, when you ask** | *"Open Notes and write a shopping list"* runs on **H's desktop agent** (a custom `rira-mac` agent on top of `h/holo-desktop`) through the SDK's local bridge. A violet glow marks the screen, the active app and the pointer while RiRA drives. |
+| 💻 **Your own Mac, when you ask** | *"Open Notes and write a shopping list"* runs on **H's desktop agent** (a custom `rira-mac` agent on top of `h/holo-desktop`) through the SDK's local bridge. A flowing violet glow marks the screen, the active app ("RiRA is using Safari") and the pointer while RiRA drives. It turns **amber** while RiRA waits for your OK, flashes **green** when done, and follows the pointer across displays. |
 | 🧠 **Understands any phrasing** | A fast LLM router (~1 s) sends each request to the right place: a website, your Mac, a question about your screen, or the demo flows. It falls back to keywords when offline. |
 | 🕸 **Memory that connects the dots** | **Cognee Cloud** holds customer profiles, past tickets and the git history, so it can link three support tickets to one line of code. |
 | 🚨 **Incidents, for real** | Three matching reports in 30 minutes declare a SEV-2 through **incident.io** (straight into **Slack**). Its alert resolves automatically after a verified fix. |

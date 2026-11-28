@@ -4,53 +4,75 @@
   <meta charset="utf-8" />
   <title>RiRA glow</title>
   <style>
+    /* Palettes: drive = violet/blue/pink · confirm = amber (matches the confirm card) · success = green */
+    :root { --c1: #a27bff; --c2: #5aa9ff; --c3: #ff7ad9; --glow: 150, 108, 255; --chip: #E9DDFF; }
+    body[data-mode="confirm"] { --c1: #ffb547; --c2: #ff7a45; --c3: #ffd36b; --glow: 255, 168, 64; --chip: #FFE7C2; }
+    body[data-mode="success"] { --c1: #5bd6a0; --c2: #3ec7ff; --c3: #9bf0c4; --glow: 72, 210, 150; --chip: #D3F8E6; }
+
+    @property --a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
     html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
-    body { opacity: 0; transition: opacity 420ms ease; font-family: "SF Pro Text", -apple-system, sans-serif; }
+    body { opacity: 0; transition: opacity 380ms ease; font-family: "SF Pro Text", -apple-system, sans-serif;
+      --a: 0deg; animation: spin 7s linear infinite; }
     body.active { opacity: 1; }
+    @keyframes spin { to { --a: 360deg; } }
+
+    /* Thin flowing gradient border (masked), shared by the screen edge, the app frame and the pointer. */
+    .flow {
+      position: fixed; pointer-events: none; box-sizing: border-box;
+      background: conic-gradient(from var(--a), var(--c1), var(--c2), var(--c3), var(--c1));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
 
     /* Screen edge: "RiRA is in control" */
-    #edge {
-      position: fixed; inset: 0; border-radius: 14px; pointer-events: none;
-      box-shadow:
-        inset 0 0 0 3px rgba(186, 142, 255, 0.95),
-        inset 0 0 34px 8px rgba(150, 100, 255, 0.62),
-        inset 0 0 120px 24px rgba(96, 120, 255, 0.24);
-      animation: edgeBreath 2.6s ease-in-out infinite, hue 9s linear infinite;
+    #edge { inset: 0; padding: 3px; border-radius: 14px; }
+    #edge-glow {
+      position: fixed; inset: 0; pointer-events: none; border-radius: 14px;
+      box-shadow: inset 0 0 38px 6px rgba(var(--glow), 0.42), inset 0 0 130px 18px rgba(var(--glow), 0.14);
+      animation: breathe 2.8s ease-in-out infinite; transition: box-shadow 400ms ease;
     }
-    @keyframes edgeBreath { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
-    @keyframes hue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(40deg); } }
+    @keyframes breathe { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
 
     /* Active app window */
-    #win {
-      position: fixed; left: 0; top: 0; width: 0; height: 0; border-radius: 12px; pointer-events: none;
-      box-shadow: 0 0 0 2px rgba(190, 150, 255, 0.95), 0 0 22px 6px rgba(140, 96, 255, 0.55),
-                  0 0 60px 16px rgba(96, 120, 255, 0.22);
-      transition: left 220ms ease, top 220ms ease, width 220ms ease, height 220ms ease, opacity 220ms ease;
-      opacity: 0;
-    }
-    #win.show { opacity: 1; }
+    #win { left: 0; top: 0; width: 0; height: 0; padding: 2.5px; border-radius: 13px; opacity: 0;
+      transition: left 200ms ease, top 200ms ease, width 200ms ease, height 200ms ease, opacity 220ms ease; }
+    #win-glow { position: fixed; pointer-events: none; border-radius: 13px; opacity: 0;
+      box-shadow: 0 0 26px 6px rgba(var(--glow), 0.5), 0 0 70px 18px rgba(var(--glow), 0.18);
+      transition: left 200ms ease, top 200ms ease, width 200ms ease, height 200ms ease, opacity 220ms ease, box-shadow 400ms ease; }
+    #win.show, #win-glow.show { opacity: 1; }
     #win-label {
-      position: absolute; left: 10px; top: -30px; padding: 4px 11px 4px 9px; border-radius: 999px;
-      background: rgba(22, 20, 34, 0.92); color: #E9DDFF; font-size: 12px; font-weight: 600; letter-spacing: 0.2px;
-      box-shadow: 0 0 0 1px rgba(190, 150, 255, 0.55), 0 6px 18px rgba(0, 0, 0, 0.35); white-space: nowrap;
+      position: fixed; padding: 4px 12px 4px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+      background: rgba(20, 18, 30, 0.92); color: var(--chip); font-size: 12px; font-weight: 600; letter-spacing: 0.2px;
+      box-shadow: 0 0 0 1px rgba(var(--glow), 0.6), 0 6px 18px rgba(0, 0, 0, 0.35);
+      opacity: 0; transition: opacity 220ms ease, left 200ms ease, top 200ms ease;
     }
-    #win-label::before { content: "✦ "; color: #C9A6FF; }
+    #win-label.show { opacity: 1; }
+    #win-label::before { content: "✦ "; color: rgb(var(--glow)); }
 
     /* Pointer halo */
-    #cursor {
-      position: fixed; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
-      pointer-events: none; border: 2px solid rgba(214, 186, 255, 0.95);
-      box-shadow: 0 0 16px 5px rgba(150, 108, 255, 0.62), inset 0 0 12px 2px rgba(150, 108, 255, 0.35);
-      animation: pulse 1.6s ease-in-out infinite;
-      will-change: transform;
+    #cursor { left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 2.5px; border-radius: 50%;
+      will-change: transform; }
+    #cursor-glow { position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+      pointer-events: none; will-change: transform;
+      box-shadow: 0 0 18px 6px rgba(var(--glow), 0.55), inset 0 0 12px 2px rgba(var(--glow), 0.3);
+      animation: pulse 1.6s ease-in-out infinite; transition: box-shadow 400ms ease; }
+    @keyframes pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, #edge-glow, #cursor-glow { animation: none !important; }
+      #win, #win-glow, #win-label { transition: opacity 200ms ease !important; }
     }
-    @keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.14; } }
   </style>
 </head>
-<body>
-  <div id="edge"></div>
-  <div id="win"><span id="win-label"></span></div>
-  <div id="cursor"></div>
+<body data-mode="drive">
+  <div id="edge-glow"></div>
+  <div id="edge" class="flow"></div>
+  <div id="win-glow"></div>
+  <div id="win" class="flow"></div>
+  <div id="win-label"></div>
+  <div id="cursor-glow"></div>
+  <div id="cursor" class="flow"></div>
   <script src="../dist/renderer/halo.js"></script>
 </body>
 </html>

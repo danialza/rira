@@ -35,17 +35,37 @@ async function requestMacMicrophonePermission(): Promise<void> {
   }
 }
 
-function createAvatarWindow(): void {
+// Generous transparent canvas so multi-layer drop shadows, sparkles, bounce, and tilt NEVER clip!
+const AVATAR_W = 620;
+const AVATAR_H = 440;
+const PILL_TOP_PADDING = 38; // matches #root-stack padding-top in styles.css
+
+function avatarPosition(): { x: number; y: number } {
   const display = screen.getPrimaryDisplay();
   const { width, x: boundsX, y: boundsY } = display.bounds;
   const menuBarBottom = Math.max(24, display.workArea.y - boundsY);
+  return {
+    x: boundsX + Math.round(width / 2 - AVATAR_W / 2),
+    y: boundsY + Math.max(0, menuBarBottom + 8 - PILL_TOP_PADDING),
+  };
+}
 
-  // Generous transparent canvas so multi-layer drop shadows, sparkles, bounce, and tilt NEVER clip!
-  const winWidth = 620;
-  const winHeight = 440;
-  const PILL_TOP_PADDING = 38; // matches #root-stack padding-top in styles.css
-  const targetX = boundsX + Math.round(width / 2 - winWidth / 2);
-  const targetY = boundsY + Math.max(0, menuBarBottom + 8 - PILL_TOP_PADDING);
+// Plugging in the venue projector / changing resolution used to leave the capsule off-centre
+// (its position was computed once at launch). Re-centre it under the notch on every display change.
+function repositionForDisplays(): void {
+  if (avatarWin && !avatarWin.isDestroyed()) {
+    const p = avatarPosition();
+    avatarWin.setPosition(p.x, p.y, false);
+  }
+  if (haloWin && !haloWin.isDestroyed()) {
+    haloWin.setBounds(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).bounds);
+  }
+}
+
+function createAvatarWindow(): void {
+  const winWidth = AVATAR_W;
+  const winHeight = AVATAR_H;
+  const { x: targetX, y: targetY } = avatarPosition();
 
   avatarWin = new BrowserWindow({
     width: winWidth,
@@ -384,28 +404,48 @@ function pollFrontWindow(): void {
   });
 }
 
+let haloMode: "drive" | "confirm" | "success" = "drive";
+let haloLastPt = { x: -1, y: -1 };
+let haloLastBeat = 0;
+
 function setHaloActive(active: boolean): void {
   if (active === haloActive) return;
   haloActive = active;
   if (active) {
     const win = ensureHaloWindow();
+    // Start on the display the pointer is on (multi-monitor), not always the primary one.
+    win.setBounds(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).bounds);
     const start = () => {
       win.showInactive();
       avatarWin?.moveTop(); // keep the capsule (confirm card) above the glow
-      sendHalo({ active: true });
+      sendHalo({ active: true, mode: haloMode });
     };
     if (win.webContents.isLoading()) win.webContents.once("did-finish-load", start);
     else start();
+    haloLastPt = { x: -1, y: -1 };
     haloCursorTimer = setInterval(() => {
       if (!haloWin || haloWin.isDestroyed()) return;
       const pt = screen.getCursorScreenPoint();
-      const b = haloWin.getBounds();
-      // `active` rides along on every frame: a one-off "turn on" message can arrive before the
-      // overlay page has registered its listener (first activation) and would be lost.
-      sendHalo({ active: haloActive, cursor: { x: pt.x - b.x, y: pt.y - b.y } });
+      // Follow the pointer to whichever display the agent is working on.
+      const d = screen.getDisplayNearestPoint(pt).bounds;
+      let b = haloWin.getBounds();
+      if (d.x !== b.x || d.y !== b.y || d.width !== b.width || d.height !== b.height) {
+        haloWin.setBounds(d);
+        b = d;
+        pollFrontWindow();
+      }
+      const now = Date.now();
+      const moved = pt.x !== haloLastPt.x || pt.y !== haloLastPt.y;
+      // Send on movement; otherwise a light heartbeat. `active` + `mode` ride along on every message:
+      // a one-off "turn on" can arrive before the overlay page registered its listener (first activation).
+      if (moved || now - haloLastBeat > 300) {
+        haloLastPt = pt;
+        haloLastBeat = now;
+        sendHalo({ active: haloActive, mode: haloMode, cursor: { x: pt.x - b.x, y: pt.y - b.y } });
+      }
     }, 16);
     pollFrontWindow();
-    haloWindowTimer = setInterval(pollFrontWindow, 400);
+    haloWindowTimer = setInterval(pollFrontWindow, 450);
   } else {
     if (haloCursorTimer) clearInterval(haloCursorTimer);
     if (haloWindowTimer) clearInterval(haloWindowTimer);
@@ -462,16 +502,44 @@ function setEscapeArmed(armed: boolean): void {
   }
 }
 
-ipcMain.on("milo-state", async (_event, state: string) => {
-  setEscapeArmed(BUSY_STATES.has(state));
-  // A Mac task stays "on" through its own confirm card / the user answering by voice.
-  if (state === "desktop") {
-    if (!desktopTaskActive) await refreshHaloSetting();
-    desktopTaskActive = true;
-  } else if (state !== "confirm" && state !== "listening") {
-    desktopTaskActive = false;
-  }
+function applyHalo(): void {
   setHaloActive(desktopTaskActive && haloEnabled);
+  if (haloActive) sendHalo({ mode: haloMode });
+}
+
+let successFlashTimer: NodeJS.Timeout | null = null;
+
+ipcMain.on("milo-state", (_event, state: string) => {
+  setEscapeArmed(BUSY_STATES.has(state));
+  if (successFlashTimer) {
+    clearTimeout(successFlashTimer);
+    successFlashTimer = null;
+  }
+  if (state === "desktop") {
+    // Synchronous on purpose: awaiting the settings fetch here let a quick "idle" (task ended / ⌘⇧.)
+    // run first, and the resumed handler then switched the glow back ON — stuck until the next task.
+    if (!desktopTaskActive) void refreshHaloSetting().then(applyHalo);
+    desktopTaskActive = true;
+    haloMode = "drive";
+  } else if (state === "confirm" || state === "listening") {
+    // A Mac task stays on through its own confirm card and the user answering by voice (amber = waiting for you).
+    if (desktopTaskActive && state === "confirm") haloMode = "confirm";
+  } else if (state === "success" && desktopTaskActive) {
+    // Finish with a short green flash, then fade out.
+    desktopTaskActive = false;
+    haloMode = "success";
+    if (haloActive) sendHalo({ mode: haloMode });
+    successFlashTimer = setTimeout(() => {
+      successFlashTimer = null;
+      haloMode = "drive";
+      applyHalo();
+    }, 1100);
+    return;
+  } else {
+    desktopTaskActive = false;
+    haloMode = "drive";
+  }
+  applyHalo();
 });
 
 ipcMain.on("set-ignore-mouse", (_event, ignore: boolean) => {
@@ -505,6 +573,10 @@ app.whenReady().then(async () => {
   createAvatarWindow();
   createTray();
   startGlobalCursorTracking();
+  screen.on("display-metrics-changed", repositionForDisplays);
+  screen.on("display-added", repositionForDisplays);
+  screen.on("display-removed", repositionForDisplays);
+  void refreshHaloSetting();
 
   // Cmd+Shift+, : open the RiRA app window on Settings (also in the ✦ RiRA menu-bar menu)
   globalShortcut.register("CommandOrControl+Shift+,", () => openAppWindow("settings"));

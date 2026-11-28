@@ -743,8 +743,16 @@ async def debug_live_view_preview(seconds: float = 8.0) -> dict[str, Any]:
 async def debug_halo_preview(seconds: float = 6.0) -> dict[str, Any]:
     """Show the 'RiRA is driving your Mac' glow for a few seconds (rehearsal / screenshot), no H session."""
     async def _pulse() -> None:
+        # Cycles the glow's three looks: driving (violet) → waiting for your OK (amber) → done (green flash).
+        total = max(3.0, min(seconds, 30.0))
         await hub.set_state("desktop")
-        await asyncio.sleep(max(1.0, min(seconds, 30.0)))
+        await asyncio.sleep(total * 0.5)
+        await hub.set_state("confirm")
+        await asyncio.sleep(total * 0.3)
+        await hub.set_state("desktop")
+        await asyncio.sleep(total * 0.2)
+        await hub.set_state("success")
+        await asyncio.sleep(2.5)
         await hub.set_state("idle")
 
     hub.coordinator.track_task(asyncio.create_task(_pulse()))
